@@ -1,0 +1,2721 @@
+/* ==UserStyle==
+@name         Touyubed
+@namespace    local
+@version      1.0.0
+@description  a youtube userstyle bringing the 2021-22 design back
+@preprocessor   uso
+@var range perRow "Videos per row" [4, 1, 8, 1]
+@var range cornerRadius "Corner radius" [0, 0, 40, 1, 'px']
+@var range avatarRadius "Profile picture radius" [50, 0, 50, 1, '%']
+@advanced dropdown fullTitle "Full video titles" {
+    on "On" <<<EOT
+  ytd-rich-item-renderer :is(#video-title, h3, h3 a, h3 span),
+  ytd-video-renderer #video-title,
+  yt-lockup-view-model :is(h3, h3 a, h3 span) {
+    display: block !important;
+    -webkit-line-clamp: unset !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+EOT;
+    off "Off" <<<EOT
+EOT;
+}
+@advanced dropdown blueCheck "Blue check mark" {
+    on "On" <<<EOT
+  ytd-channel-name ytd-badge-supported-renderer yt-icon,
+  #channel-header ytd-badge-supported-renderer yt-icon,
+  [aria-label="Verified"],
+  [aria-label="Verified"] svg {
+    color: #3ea6ff !important;
+    fill: currentColor !important;
+  }
+EOT;
+    off "Off" <<<EOT
+EOT;
+}
+@advanced dropdown watched "Dim watched videos" {
+    on "On" <<<EOT
+  :is(yt-thumbnail-view-model, ytd-thumbnail):has(yt-thumbnail-overlay-progress-bar-view-model, ytd-thumbnail-overlay-resume-playback-renderer) img {
+    opacity: 0.4 !important;
+  }
+EOT;
+    off "Off" <<<EOT
+EOT;
+}
+@advanced dropdown hideShorts "Hide Shorts" {
+    off "Off" <<<EOT
+EOT;
+    on "On" <<<EOT
+ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]), ytd-reel-shelf-renderer, grid-shelf-view-model:has(a[href^="/shorts/"]), ytd-video-renderer:has(a[href^="/shorts/"]), ytd-guide-entry-renderer:has(a[title="Shorts"]), ytd-mini-guide-entry-renderer:has(a[title="Shorts"]) { display: none !important; }
+EOT;
+}
+@advanced dropdown hideComments "Hide comments" {
+    off "Off" <<<EOT
+EOT;
+    on "On" <<<EOT
+ytd-watch-flexy ytd-comments { display: none !important; }
+EOT;
+}
+@advanced dropdown hideRelated "Hide right side videos" {
+    off "Off" <<<EOT
+EOT;
+    on "On" <<<EOT
+ytd-watch-flexy #secondary #related { display: none !important; }
+EOT;
+}
+@advanced dropdown hideChat "Hide live chat" {
+    off "Off" <<<EOT
+EOT;
+    on "On" <<<EOT
+ytd-live-chat-frame, ytd-watch-flexy #chat-container { display: none !important; }
+EOT;
+}
+@advanced dropdown hideEnd "Hide end screen" {
+    off "Off" <<<EOT
+EOT;
+    on "On" <<<EOT
+.ytp-ce-element, .ytp-endscreen-content, .ytp-fullscreen-grid { display: none !important; }
+EOT;
+}
+@advanced dropdown hideAnno "Hide annotations and cards" {
+    off "Off" <<<EOT
+EOT;
+    on "On" <<<EOT
+.annotation, .iv-branding, .ytp-cards-button, .ytp-cards-teaser { display: none !important; }
+EOT;
+}
+@advanced dropdown hidePosts "Hide community posts" {
+    off "Off" <<<EOT
+EOT;
+    on "On" <<<EOT
+ytd-rich-item-renderer:has(ytd-post-renderer), ytd-rich-section-renderer:has(ytd-post-renderer) { display: none !important; }
+EOT;
+}
+@advanced dropdown hideDonate "Hide donation shelf" {
+    off "Off" <<<EOT
+EOT;
+    on "On" <<<EOT
+ytd-donation-shelf-renderer { display: none !important; }
+EOT;
+}
+@advanced dropdown hideShare "Hide Share button" {
+    off "Off" <<<EOT
+EOT;
+    on "On" <<<EOT
+ytd-watch-metadata #actions yt-button-view-model:has(button[aria-label^="Share"]), ytd-watch-metadata #actions button[aria-label^="Share"] { display: none !important; }
+EOT;
+}
+@advanced dropdown hideSave "Hide Save button" {
+    off "Off" <<<EOT
+EOT;
+    on "On" <<<EOT
+ytd-watch-metadata #actions yt-button-view-model:has(button[aria-label^="Save"]), ytd-watch-metadata #actions button[aria-label^="Save"] { display: none !important; }
+EOT;
+}
+@advanced dropdown hideClip "Hide Clip button" {
+    off "Off" <<<EOT
+EOT;
+    on "On" <<<EOT
+ytd-watch-metadata #actions yt-button-view-model:has(button[aria-label^="Clip"]), ytd-watch-metadata #actions button[aria-label^="Clip"] { display: none !important; }
+EOT;
+}
+@advanced dropdown hideThanks "Hide Thanks button" {
+    off "Off" <<<EOT
+EOT;
+    on "On" <<<EOT
+ytd-watch-metadata #actions yt-button-view-model:has(button[aria-label^="Thanks"]), ytd-watch-metadata #actions button[aria-label^="Thanks"] { display: none !important; }
+EOT;
+}
+@advanced dropdown descChapters "Description chapters" {
+    hide "Hidden" <<<EOT
+ytd-structured-description-content-renderer ytd-macro-markers-list-renderer,
+ytd-structured-description-content-renderer ytd-horizontal-card-list-renderer:has(ytd-macro-markers-list-item-renderer) { display: none !important; }
+EOT;
+    show "Shown" <<<EOT
+EOT;
+}
+@advanced dropdown descChannel "Description channel section" {
+    hide "Hidden" <<<EOT
+ytd-structured-description-content-renderer ytd-video-description-infocards-section-renderer { display: none !important; }
+EOT;
+    show "Shown" <<<EOT
+EOT;
+}
+@advanced dropdown descTranscript "Description transcript button" {
+    hide "Hidden" <<<EOT
+ytd-structured-description-content-renderer ytd-video-description-transcript-section-renderer { display: none !important; }
+EOT;
+    show "Shown" <<<EOT
+EOT;
+}
+@advanced dropdown descDetails "Description extra details" {
+    hide "Hidden" <<<EOT
+ytd-structured-description-content-renderer > #items > *:not(ytd-macro-markers-list-renderer):not(ytd-horizontal-card-list-renderer:has(ytd-macro-markers-list-item-renderer)):not(ytd-video-description-infocards-section-renderer):not(ytd-video-description-transcript-section-renderer) { display: none !important; }
+EOT;
+    show "Shown" <<<EOT
+EOT;
+}
+==/UserStyle== */
+
+
+@-moz-document url-prefix("https://www.youtube.com/"), url-prefix("https://m.youtube.com/") {
+  * {
+    border-radius: /*[[cornerRadius]]*/ !important;
+  }
+
+  :root {
+    --yt-old-comments-align-left: url("https://fonts.gstatic.com/s/i/short-term/release/youtube_outline/svg/align_left_24px.svg");
+  }
+
+  :root {
+    --diogo-sidebar-chevron-right-old: url("https://fonts.gstatic.com/s/i/short-term/release/youtube_outline/svg/chevron_right_24px.svg");
+    --diogo-sidebar-channel-old: url("https://fonts.gstatic.com/s/i/short-term/release/youtube_outline/svg/person_box_24px.svg");
+  }
+
+  :root {
+    --yt-old-thumb-up-outline: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGVuYWJsZS1iYWNrZ3JvdW5kPSJuZXcgMCAwIDI0IDI0IiBoZWlnaHQ9IjI0IiB2aWV3Qm94PSIwIDAgMjQgMjQiIHdpZHRoPSIyNCI+PHBhdGggZD0iTTE4Ljc3IDExaC00LjIzbDEuNTItNC45NEMxNi4zOCA1LjAzIDE1LjU0IDQgMTQuMzggNGMtLjU4IDAtMS4xNC4yNC0xLjUyLjY1TDcgMTFIM3YxMGgxNC40M2MxLjA2IDAgMS45OC0uNjcgMi4xOS0xLjYxbDEuMzQtNmMuMjctMS4yNC0uNzgtMi4zOS0yLjE5LTIuMzl6TTcgMjBINHYtOGgzdjh6bTEyLjk4LTYuODMtMS4zNCA2Yy0uMS40OC0uNjEuODMtMS4yMS44M0g4di04LjYxbDUuNi02LjA2Yy4xOS0uMjEuNDgtLjMzLjc4LS4zMy4yNiAwIC41LjExLjYzLjMuMDcuMS4xNS4yNi4wOS40N2wtMS41MiA0Ljk0LS40IDEuMjloNS41OGMuNDEgMCAuOC4xNyAxLjAzLjQ2LjEzLjE1LjI2LjQuMTkuNzF6Ii8+PC9zdmc+");
+    --yt-old-thumb-down-outline: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0Ij48cGF0aCBkPSJNMTcgNEg2LjU3Yy0xLjA3IDAtMS45OC42Ny0yLjE5IDEuNjFsLTEuMzQgNkMyLjc3IDEyLjg1IDMuODIgMTQgNS4yMyAxNGg0LjIzbC0xLjUyIDQuOTRDNy42MiAxOS45NyA4LjQ2IDIxIDkuNjIgMjFjLjU4IDAgMS4xNC0uMjQgMS41Mi0uNjVMMTcgMTRoNFY0aC00em0tNi42IDE1LjY3Yy0uMTkuMjEtLjQ4LjMzLS43OC4zMy0uMjYgMC0uNS0uMTEtLjYzLS4zLS4wNy0uMS0uMTUtLjI2LS4wOS0uNDdsMS41Mi00Ljk0LjQtMS4yOUg1LjIzYy0uNDEgMC0uOC0uMTctMS4wMy0uNDYtLjEyLS4xNS0uMjUtLjQtLjE4LS43MmwxLjM0LTZjLjEtLjQ3LjYxLS44MiAxLjIxLS44MkgxNnY4LjYxbC01LjYgNi4wNnpNMjAgMTNoLTNWNWgzdjh6Ii8+PC9zdmc+");
+    --yt-old-share-outline: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0Ij48cGF0aCBkPSJNMTUgNS42MyAyMC42NiAxMiAxNSAxOC4zN1YxNGgtMWMtMy45NiAwLTcuMTQgMS05Ljc1IDMuMDkgMS44NC00LjA3IDUuMTEtNi40IDkuODktNy4xbC44Ni0uMTNWNS42M00xNCAzdjZDNi4yMiAxMC4xMyAzLjExIDE1LjMzIDIgMjFjMi43OC0zLjk3IDYuNDQtNiAxMi02djZsOC05LTgtOXoiLz48L3N2Zz4=");
+    --yt-old-thumb-up-fill: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGVuYWJsZS1iYWNrZ3JvdW5kPSJuZXcgMCAwIDI0IDI0IiBoZWlnaHQ9IjI0IiB2aWV3Qm94PSIwIDAgMjQgMjQiIHdpZHRoPSIyNCI+PHBhdGggZD0iTTMgMTFoM3YxMEgzVjExem0xNS43NyAwaC00LjIzbDEuNTItNC45NEMxNi4zOCA1LjAzIDE1LjU0IDQgMTQuMzggNGMtLjU4IDAtMS4xNC4yNC0xLjUyLjY1TDcgMTF2MTBoMTAuNDNjMS4wNiAwIDEuOTgtLjY3IDIuMTktMS42MWwxLjM0LTZjLjI3LTEuMjQtLjc4LTIuMzktMi4xOS0yLjM5eiIvPjwvc3ZnPg==");
+    --yt-old-thumb-down-fill: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGVuYWJsZS1iYWNrZ3JvdW5kPSJuZXcgMCAwIDI0IDI0IiBoZWlnaHQ9IjI0IiB2aWV3Qm94PSIwIDAgMjQgMjQiIHdpZHRoPSIyNCI+PHBhdGggZD0iTTE4IDRoM3YxMGgtM1Y0ek01LjIzIDE0aDQuMjNsLTEuNTIgNC45NEM3LjYyIDE5Ljk3IDguNDYgMjEgOS42MiAyMWMuNTggMCAxLjE0LS4yNCAxLjUyLS42NUwxNyAxNFY0SDYuNTdjLTEuMDcgMC0xLjk4LjY3LTIuMTkgMS42MWwtMS4zNCA2QzIuNzcgMTIuODUgMy44MiAxNCA1LjIzIDE0eiIvPjwvc3ZnPg==");
+    --yt-old-share-fill: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0Ij48cGF0aCBkPSJNMTQgOVYzbDggOS04IDl2LTZjLTUuNTYgMC05LjIyIDIuMDMtMTIgNiAxLjExLTUuNjcgNC4yMi0xMC44NyAxMi0xMnoiLz48L3N2Zz4=");
+    --yt-old-search-icon: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGZpbGw9ImN1cnJlbnRDb2xvciIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiB3aWR0aD0iMjQiPjxwYXRoIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTE2LjI5NiAxNi45OTZhOCA4IDAgMTEuNzA3LS43MDhsMy45MDkgMy45MS0uNzA3LjcwNy0zLjkwOS0zLjkwOXpNMTggMTFhNyA3IDAgMDAtMTQgMCA3IDcgMCAxMDE0IDB6IiBmaWxsLXJ1bGU9ImV2ZW5vZGQiLz48L3N2Zz4=");
+    --yt-old-shorts-comment: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0xMCA2QzcuNzkwODYgNiA2IDcuNzkwODYgNiAxMFYzMUM2IDMzLjIwOTEgNy43OTA4NiAzNSAxMCAzNUgzM0wzOS40MzkzIDQxLjQzOTNDNDAuMzg0MyA0Mi4zODQzIDQyIDQxLjcxNSA0MiA0MC4zNzg3VjMxVjEwQzQyIDcuNzkwODYgNDAuMjA5MSA2IDM4IDZIMTBaTTEzIDE2QzEzIDE0Ljg5NTQgMTMuODk1NCAxNCAxNSAxNEgzM0MzNC4xMDQ2IDE0IDM1IDE0Ljg5NTQgMzUgMTZDMzUgMTcuMTA0NiAzNC4xMDQ2IDE4IDMzIDE4SDE1QzEzLjg5NTQgMTggMTMgMTcuMTA0NiAxMyAxNlpNMTUgMjNDMTMuODk1NCAyMyAxMyAyMy44OTU0IDEzIDI1QzEzIDI2LjEwNDYgMTMuODk1NCAyNyAxNSAyN0gyN0MyOC4xMDQ2IDI3IDI5IDI2LjEwNDYgMjkgMjVDMjkgMjMuODk1NCAyOC4xMDQ2IDIzIDI3IDIzSDE1WiIgZmlsbD0id2hpdGUiLz4KPC9zdmc+");
+    --yt-old-shorts-remix: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTM1LjI1ODMgMTMuMzA1M0MzNC44NjQgMTIuNjk4MiAzMy45NzUzIDEyLjY5ODIgMzMuNTgxIDEzLjMwNTNMMjUuMDMwNyAyNi40Njk0QzI0LjU5ODYgMjcuMTM0NyAyNS4wNzYgMjguMDE0MSAyNS44NjkzIDI4LjAxNDFIMjkuMzg0NUMyOS40MDc5IDI4LjM0NDQgMjkuNDE5NyAyOC42Nzc5IDI5LjQxOTcgMjkuMDE0MUMyOS40MTk3IDM0LjA5MDkgMjYuNzE3NCAzOC41MzY2IDIyLjY3MjggNDAuOTkxMkMyMi4yNjE5IDQxLjI0MDUgMjIuMzU0NyA0MS44ODA5IDIyLjgzMjcgNDEuOTMxMkMyMy4zNTQyIDQxLjk4NiAyMy44ODM3IDQyLjAxNDEgMjQuNDE5NyA0Mi4wMTQxQzMyLjM2OCA0Mi4wMTQxIDM4Ljg3MjMgMzUuODMyMSAzOS4zODY5IDI4LjAxNDFINDIuOTdDNDMuNzYzMyAyOC4wMTQxIDQ0LjI0MDggMjcuMTM0NyA0My44MDg3IDI2LjQ2OTRMMzUuMjU4MyAxMy4zMDUzWiIgZmlsbD0id2hpdGUiLz4KPHBhdGggZD0iTTEyLjcxMzQgMzQuNzA4OEMxMy4xMDc3IDM1LjMxNTggMTMuOTk2MyAzNS4zMTU4IDE0LjM5MDYgMzQuNzA4OEwyMi45NDEgMjEuNTQ0NkMyMy4zNzMxIDIwLjg3OTQgMjIuODk1NyAxOS45OTk5IDIyLjEwMjQgMTkuOTk5OUgxOC41ODcxQzE4LjU2MzggMTkuNjY5NiAxOC41NTIgMTkuMzM2MiAxOC41NTIgMTguOTk5OUMxOC41NTIgMTMuOTIzMSAyMS4yNTQyIDkuNDc3NDkgMjUuMjk4OSA3LjAyMjg4QzI1LjcwOTcgNi43NzM1MiAyNS42MTcgNi4xMzMxNyAyNS4xMzkgNi4wODI5QzI0LjYxNzUgNi4wMjgwNiAyNC4wODggNS45OTk5NCAyMy41NTIgNS45OTk5NEMxNS42MDM3IDUuOTk5OTQgOS4wOTkzNSAxMi4xODE5IDguNTg0NzYgMTkuOTk5OUw1LjAwMTY1IDE5Ljk5OTlDNC4yMDgzNiAxOS45OTk5IDMuNzMwOTEgMjAuODc5NCA0LjE2MzAyIDIxLjU0NDZMMTIuNzEzNCAzNC43MDg4WiIgZmlsbD0id2hpdGUiLz4KPC9zdmc+");
+    --diogo_yt_save_old: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M18 4v15.06l-5.42-3.87-.58-.42-.58.42L6 19.06V4h12m1-1H5v18l7-5 7 5V3z'/></svg>");
+    --diogo_yt_dots_h: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M7.5 12c0 .83-.67 1.5-1.5 1.5S4.5 12.83 4.5 12s.67-1.5 1.5-1.5S7.5 11.17 7.5 12zm4.5-1.5c-.83 0-1.5.67-1.5 1.5s.67 1.5 1.5 1.5 1.5-.67 1.5-1.5-.67-1.5-1.5-1.5zm6 0c-.83 0-1.5.67-1.5 1.5s.67 1.5 1.5 1.5 1.5-.67 1.5-1.5-.67-1.5-1.5-1.5z'/></svg>");
+    --diogo_yt_dots_v: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 16.5c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5-1.5-.67-1.5-1.5.67-1.5 1.5-1.5zM10.5 12c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5-.67-1.5-1.5-1.5-1.5.67-1.5 1.5zM10.5 6c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5-.67-1.5-1.5-1.5-1.5.67-1.5 1.5z'/></svg>");
+    --yt-old-x-icon: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect x='43.0919' y='41.6777' width='2' height='52' transform='rotate(135 43.0919 41.6777)' fill='white'/><rect x='41.6777' y='4.90812' width='2' height='52' transform='rotate(45 41.6777 4.90812)' fill='white'/></svg>");
+    --yt-old-mic-icon: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><path d='M17 11C17 7.13401 20.134 4 24 4C27.866 4 31 7.13401 31 11V23C31 26.866 27.866 30 24 30C20.134 30 17 26.866 17 23V11Z' fill='white'/><path fill-rule='evenodd' clip-rule='evenodd' d='M12 23V24C12 30.6274 17.3726 36 24 36C30.6274 36 36 30.6274 36 24V23H38V24C38 31.732 31.732 38 24 38C16.268 38 10 31.732 10 24V23H12Z' fill='white'/><path d='M22 36H26V44H22V36Z' fill='white'/></svg>");
+    --yt-old-thanks: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBjbGlwLXBhdGg9InVybCgjY2xpcDBfMTAyXzI3NSkiPjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNMjQgNDMuNDE0Mkw3LjAyOTQ0IDI2LjQ0MzZDMi4zNDMxNSAyMS43NTc0IDIuMzQzMTUgMTQuMTU5NCA3LjAyOTQ0IDkuNDczMDlDMTEuNzE1NyA0Ljc4Njc5IDE5LjMxMzcgNC43ODY3OSAyNCA5LjQ3MzA5QzI4LjY4NjMgNC43ODY4IDM2LjI4NDMgNC43ODY4IDQwLjk3MDYgOS40NzMwOUM0NS42NTY5IDE0LjE1OTQgNDUuNjU2OSAyMS43NTc0IDQwLjk3MDYgMjYuNDQzN0wyNCA0My40MTQyWk0yNCA0MC41ODU4TDM5LjU1NjMgMjUuMDI5NEM0My40NjE2IDIxLjEyNDIgNDMuNDYxNiAxNC43OTI1IDM5LjU1NjMgMTAuODg3M0MzNS42NTExIDYuOTgyMDYgMjkuMzE5NSA2Ljk4MjA2IDI1LjQxNDIgMTAuODg3M0wyNCAxMi4zMDE1TDIyLjU4NTggMTAuODg3M0MxOC42ODA1IDYuOTgyMDYgMTIuMzQ4OSA2Ljk4MjA2IDguNDQzNjUgMTAuODg3M0M0LjUzODQxIDE0Ljc5MjUgNC41Mzg0MSAyMS4xMjQyIDguNDQzNjUgMjUuMDI5NEwyNCA0MC41ODU4WiIgZmlsbD0id2hpdGUiLz48cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTE4IDE4QzE4IDE2Ljg5NTQgMTguODk1NCAxNiAyMCAxNkgzMFYyMEgyMlYyMkgyOEMyOS4xMDQ2IDIyIDMwIDIyLjg5NTQgMzAgMjRWMzBDMzAgMzEuMTA0NiAyOS4xMDQ2IDMyIDI4IDMySDE4VjI4SDI2VjI2SDIwQzE4Ljg5NTQgMjYgMTggMjUuMTA0NiAxOCAyNFYxOFoiIGZpbGw9IndoaXRlIi8+PHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0yMiAxOFYxNEgyNlYxOEgyMloiIGZpbGw9IndoaXRlIi8+PHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0yMiAzNFYzMEgyNlYzNEgyMloiIGZpbGw9IndoaXRlIi8+PC9nPjxkZWZzPjxjbGlwUGF0aCBpZD0iY2xpcDBfMTAyXzI3NSI+PHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiBmaWxsPSJ3aGl0ZSIvPjwvY2xpcFBhdGg+PC9kZWZzPjwvc3ZnPg==");
+    --yt-old-download: url("https://fonts.gstatic.com/s/i/short-term/release/youtube_outline/svg/download_24px.svg");
+    --diogo_yt_bell_old: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTEwIDIwSDE0QzE0IDIxLjEgMTMuMSAyMiAxMiAyMkMxMC45IDIyIDEwIDIxLjEgMTAgMjBaTTIwIDE3LjM1VjE5SDRWMTcuMzVMNiAxNS40N1YxMC4zMkM2IDcuNDAwMDQgNy41NiA1LjEwMDA0IDEwIDQuMzQwMDRWMy45NjAwNEMxMCAyLjU0MDA0IDExLjQ5IDEuNDYwMDQgMTIuOTkgMi4yMDAwNEMxMy42NCAyLjUyMDA0IDE0IDMuMjMwMDQgMTQgMy45NjAwNFY0LjM1MDA0QzE2LjQ0IDUuMTAwMDQgMTggNy40MTAwNCAxOCAxMC4zM1YxNS40OEwyMCAxNy4zNVpNMTkgMTcuNzdMMTcgMTUuODlWMTAuNDJDMTcgNy45NTAwNCAxNS44MSA2LjA2MDA0IDEzLjg3IDUuMzIwMDRDMTIuNjEgNC43OTAwNCAxMS4yMyA0LjgyMDA0IDEwLjAzIDUuMzUwMDRDOC4xNSA2LjExMDA0IDcgNy45OTAwNCA3IDEwLjQyVjE1Ljg5TDUgMTcuNzdWMThIMTlWMTcuNzdaIiBmaWxsPSJ3aGl0ZSIvPgo8L3N2Zz4K");
+  }
+
+  :root {
+    --diogo-yt-kebab-old: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M12%2C16.5c0.83%2C0%2C1.5%2C0.67%2C1.5%2C1.5s-0.67%2C1.5-1.5%2C1.5s-1.5-0.67-1.5-1.5S11.17%2C16.5%2C12%2C16.5z%20M10.5%2C12c0%2C0.83%2C0.67%2C1.5%2C1.5%2C1.5s1.5-0.67%2C1.5-1.5s-0.67-1.5-1.5-1.5S10.5%2C11.17%2C10.5%2C12z%20M10.5%2C6c0%2C0.83%2C0.67%2C1.5%2C1.5%2C1.5s1.5-0.67%2C1.5-1.5S12.83%2C4.5%2C12%2C4.5S10.5%2C5.17%2C10.5%2C6z%27/%3E%3C/svg%3E");
+  }
+
+  :root {
+    --diogo-popup-thanks: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBjbGlwLXBhdGg9InVybCgjY2xpcDBfMTAyXzI3NSkiPjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNMjQgNDMuNDE0Mkw3LjAyOTQ0IDI2LjQ0MzZDMi4zNDMxNSAyMS43NTc0IDIuMzQzMTUgMTQuMTU5NCA3LjAyOTQ0IDkuNDczMDlDMTEuNzE1NyA0Ljc4Njc5IDE5LjMxMzcgNC43ODY3OSAyNCA5LjQ3MzA5QzI4LjY4NjMgNC43ODY4IDM2LjI4NDMgNC43ODY4IDQwLjk3MDYgOS40NzMwOUM0NS42NTY5IDE0LjE1OTQgNDUuNjU2OSAyMS43NTc0IDQwLjk3MDYgMjYuNDQzN0wyNCA0My40MTQyWk0yNCA0MC41ODU4TDM5LjU1NjMgMjUuMDI5NEM0My40NjE2IDIxLjEyNDIgNDMuNDYxNiAxNC43OTI1IDM5LjU1NjMgMTAuODg3M0MzNS42NTExIDYuOTgyMDYgMjkuMzE5NSA2Ljk4MjA2IDI1LjQxNDIgMTAuODg3M0wyNCAxMi4zMDE1TDIyLjU4NTggMTAuODg3M0MxOC42ODA1IDYuOTgyMDYgMTIuMzQ4OSA2Ljk4MjA2IDguNDQzNjUgMTAuODg3M0M0LjUzODQxIDE0Ljc5MjUgNC41Mzg0MSAyMS4xMjQyIDguNDQzNjUgMjUuMDI5NEwyNCA0MC41ODU4WiIgZmlsbD0id2hpdGUiLz48cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTE4IDE4QzE4IDE2Ljg5NTQgMTguODk1NCAxNiAyMCAxNkgzMFYyMEgyMlYyMkgyOEMyOS4xMDQ2IDIyIDMwIDIyLjg5NTQgMzAgMjRWMzBDMzAgMzEuMTA0NiAyOS4xMDQ2IDMyIDI4IDMySDE4VjI4SDI2VjI2SDIwQzE4Ljg5NTQgMjYgMTggMjUuMTA0NiAxOCAyNFYxOFoiIGZpbGw9IndoaXRlIi8+PHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0yMiAxOFYxNEgyNlYxOEgyMloiIGZpbGw9IndoaXRlIi8+PHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0yMiAzNFYzMEgyNlYzNEgyMloiIGZpbGw9IndoaXRlIi8+PC9nPjxkZWZzPjxjbGlwUGF0aCBpZD0iY2xpcDBfMTAyXzI3NSI+PHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiBmaWxsPSJ3aGl0ZSIvPjwvY2xpcFBhdGg+PC9kZWZzPjwvc3ZnPg==");
+  }
+
+  :root {
+    --diogo-popup-report: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTExLjUgN3YzNWgtMlY3eiIgZmlsbD0iI2ZmZiIvPjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNOS41IDZIMjh2NGgxMXYxOC41SDI1VjI0SDkuNXptMiAydjE0SDI3djQuNWgxMFYxMkgyNlY4eiIgZmlsbD0iI2ZmZiIvPjwvc3ZnPg==");
+    --diogo-popup-hide: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0Ij48cGF0aCBkPSJNMTIgMmM1LjUyIDAgMTAgNC40OCAxMCAxMHMtNC40OCAxMC0xMCAxMFMyIDE3LjUyIDIgMTIgNi40OCAyIDEyIDJNMyAxMmMwIDIuMzEuODcgNC40MSAyLjI5IDZMMTggNS4yOUE5IDkgMCAwIDAgMyAxMm0xNS43MS02TDYgMTguNzFBOSA5IDAgMCAwIDE4LjcxIDYiIGZpbGwtcnVsZT0iZXZlbm9kZCIvPjwvc3ZnPg==");
+    --diogo-popup-save-playlist: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAyNCAyNCcgd2lkdGg9JzI0JyBoZWlnaHQ9JzI0Jz4KICAgIDxwYXRoIGQ9J00yMiAxM2gtNHY0aC0ydi00aC00di0yaDRWN2gydjRoNHYyek0xNCA3SDJ2MWgxMlY3ek0yIDEyaDh2LTFIMnYxek0yIDE2aDh2LTFIMnYxeicvPgo8L3N2Zz4K");
+    --diogo-popup-add-queue: url("data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIG1lZXQiIGZvY3VzYWJsZT0iZmFsc2UiIGNsYXNzPSJzdHlsZS1zY29wZSB5dC1pY29uIiBzdHlsZT0icG9pbnRlci1ldmVudHM6IG5vbmU7IGRpc3BsYXk6IGJsb2NrOyB3aWR0aDogMTAwJTsgaGVpZ2h0OiAxMDAlOyI+PGcgY2xhc3M9InN0eWxlLXNjb3BlIHl0LWljb24iPjxwYXRoIGQ9Ik0yMSwxNmgtN3YtMWg3VjE2eiBNMjEsMTFIOXYxaDEyVjExeiBNMjEsN0gzdjFoMThWN3ogTTEwLDE1bC03LTR2OEwxMCwxNXoiIGNsYXNzPSJzdHlsZS1zY29wZSB5dC1pY29uIj48L3BhdGg+PC9nPjwvc3ZnPg==");
+    --diogo-popup-watch-later: url("data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIG1lZXQiIGZvY3VzYWJsZT0iZmFsc2UiIGNsYXNzPSJzdHlsZS1zY29wZSB5dC1pY29uIiBzdHlsZT0icG9pbnRlci1ldmVudHM6IG5vbmU7IGRpc3BsYXk6IGJsb2NrOyB3aWR0aDogMTAwJTsgaGVpZ2h0OiAxMDAlOyI+PGcgY2xhc3M9InN0eWxlLXNjb3BlIHl0LWljb24iPjxwYXRoIGQ9Ik0xNC45NywxNi45NUwxMCwxMy44N1Y3aDJ2NS43Nmw0LjAzLDIuNDlMMTQuOTcsMTYuOTV6IE0xMiwzYy00Ljk2LDAtOSw0LjA0LTksOXM0LjA0LDksOSw5czktNC4wNCw5LTlTMTYuOTYsMywxMiwzIE0xMiwyYzUuNTIsMCwxMCw0LjQ4LDEwLDEwcy00LjQ4LDEwLTEwLDEwUzIsMTcuNTIsMiwxMlM2LjQ4LDIsMTIsMkwxMiwyeiIgY2xhc3M9InN0eWxlLXNjb3BlIHl0LWljb24iPjwvcGF0aD48L2c+PC9zdmc+");
+    --diogo-popup-download: url("https://fonts.gstatic.com/s/i/short-term/release/youtube_outline/svg/download_24px.svg");
+    --diogo-popup-share: url("https://fonts.gstatic.com/s/i/short-term/release/youtube_outline/svg/share_24px.svg");
+    --diogo-popup-cut: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAwXzEwMl8yODMpIj4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik00Mi45MTQ3IDkuNzY3NzNDNDIuNzU5OSA5LjM5NDA1IDQyLjM5NTMgOS4xNTA0MSA0MS45OTA4IDkuMTUwNDFMMzMuNTA1NSA5LjE1MDQxQzMzLjI0MDMgOS4xNTA0MSAzMi45ODU5IDkuMjU1NzcgMzIuNzk4NCA5LjQ0MzNMMjUuMDIwMiAxNy4yMjE1QzI0LjYyOTcgMTcuNjEyIDI0LjYyOTcgMTguMjQ1MiAyNS4wMjAyIDE4LjYzNTdMMjkuMjYyOSAyMi44NzgzQzI5LjY1MzQgMjMuMjY4OSAzMC4yODY2IDIzLjI2ODkgMzAuNjc3MSAyMi44NzgzTDQyLjY5NzkgMTAuODU3NUM0Mi45ODM5IDEwLjU3MTUgNDMuMDY5NSAxMC4xNDE0IDQyLjkxNDcgOS43Njc3M1pNMzkuNTc2NiAxMS4xNTA0TDI5Ljk3IDIwLjc1N0wyNy4xNDE2IDE3LjkyODZMMzMuOTE5NyAxMS4xNTA0TDM5LjU3NjYgMTEuMTUwNFoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNNDIuMjA3OCAzOC4xMTA1QzQyLjA1MyAzOC40ODQyIDQxLjY4ODQgMzguNzI3OCA0MS4yODM5IDM4LjcyNzhMMzIuNzk4NyAzOC43Mjc4QzMyLjUzMzUgMzguNzI3OCAzMi4yNzkxIDM4LjYyMjUgMzIuMDkxNiAzOC40MzQ5TDIzLjYwNjMgMjkuOTQ5NkwyMi4xNDIyIDMxLjQxMzdDMjIuODU0NiAzNC4wODA4IDIyLjE2NTYgMzcuMDQ3MiAyMC4wNzA3IDM5LjE0MkMxNi45NDY2IDQyLjI2NjIgMTEuODgxMiA0Mi4yNjYyIDguNzU3MDQgMzkuMTQyQzUuNjMyODQgMzYuMDE3OCA1LjYzMjg1IDMwLjk1MjUgOC43NTcwNCAyNy44MjgzQzEwLjg1MTkgMjUuNzMzNSAxMy44MTgzIDI1LjA0NDUgMTYuNDg1NCAyNS43NTY4TDE3Ljk0OTQgMjQuMjkyOEwxNS43NzgzIDIyLjEyMTZDMTMuMTExMiAyMi44MzQgMTAuMTQ0OCAyMi4xNDUgOC4wNDk5MyAyMC4wNTAxQzQuOTI1NzQgMTYuOTI2IDQuOTI1NzQgMTEuODYwNiA4LjA0OTkzIDguNzM2NDRDMTEuMTc0MSA1LjYxMjI1IDE2LjIzOTQgNS42MTIyNSAxOS4zNjM2IDguNzM2NDRDMjEuNDU4NSAxMC44MzEzIDIyLjE0NzQgMTMuNzk3NyAyMS40MzUxIDE2LjQ2NDhMNDEuOTkxMSAzNy4wMjA3QzQyLjI3NzEgMzcuMzA2NyA0Mi4zNjI2IDM3LjczNjggNDIuMjA3OCAzOC4xMTA1Wk0zOC44Njk3IDM2LjcyNzhMMTkuNTk0NCAxNy40NTI1QzE5LjMyMTQgMTcuMTc5NSAxOS4yMyAxNi43NzM4IDE5LjM1OTQgMTYuNDEwMUMyMC4xMTI3IDE0LjI5MzQgMTkuNjQwOCAxMS44NDIgMTcuOTQ5NCAxMC4xNTA3QzE1LjYwNjMgNy44MDc1MSAxMS44MDczIDcuODA3NTEgOS40NjQxNSAxMC4xNTA3QzcuMTIxIDEyLjQ5MzggNy4xMjEgMTYuMjkyOCA5LjQ2NDE1IDE4LjYzNTlDMTEuMTU1NSAyMC4zMjczIDEzLjYwNjkgMjAuNzk5MiAxNS43MjM2IDIwLjA0NTlDMTYuMDg3MyAxOS45MTY1IDE2LjQ5MyAyMC4wMDggMTYuNzY2IDIwLjI4MDlMMjAuMDcwNyAyMy41ODU3QzIwLjQ2MTMgMjMuOTc2MiAyMC40NjEzIDI0LjYwOTQgMjAuMDcwNyAyNC45OTk5TDE3LjQ3MzEgMjcuNTk3NUMxNy4yMDAxIDI3Ljg3MDUgMTYuNzk0NCAyNy45NjIgMTYuNDMwNyAyNy44MzI2QzE0LjMxNCAyNy4wNzkyIDExLjg2MjYgMjcuNTUxMiAxMC4xNzEzIDI5LjI0MjVDNy44MjgxMSAzMS41ODU3IDcuODI4MTEgMzUuMzg0NyAxMC4xNzEzIDM3LjcyNzhDMTIuNTE0NCA0MC4wNzEgMTYuMzEzNCA0MC4wNzEgMTguNjU2NSAzNy43Mjc4QzIwLjM0NzkgMzYuMDM2NCAyMC44MTk4IDMzLjU4NTEgMjAuMDY2NSAzMS40Njg0QzE5LjkzNzEgMzEuMTA0NyAyMC4wMjg2IDMwLjY5ODkgMjAuMzAxNSAzMC40MjZMMjIuODk5MiAyNy44MjgzQzIzLjI4OTcgMjcuNDM3OCAyMy45MjI5IDI3LjQzNzggMjQuMzEzNCAyNy44MjgzTDMzLjIxMjkgMzYuNzI3OEwzOC44Njk3IDM2LjcyNzhaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMTIuMjkyNSAzNS42MDY3QzExLjEyMSAzNC40MzUxIDExLjEyMSAzMi41MzU2IDEyLjI5MjUgMzEuMzY0QzEzLjQ2NDEgMzAuMTkyNSAxNS4zNjM2IDMwLjE5MjUgMTYuNTM1MiAzMS4zNjRDMTcuNzA2NyAzMi41MzU2IDE3LjcwNjcgMzQuNDM1MSAxNi41MzUyIDM1LjYwNjdDMTUuMzYzNiAzNi43NzgyIDEzLjQ2NDEgMzYuNzc4MiAxMi4yOTI1IDM1LjYwNjdaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMTEuNTg1NSAxNi41MTQ0QzEwLjQxMzkgMTUuMzQyOCAxMC40MTM5IDEzLjQ0MzMgMTEuNTg1NSAxMi4yNzE3QzEyLjc1NzEgMTEuMTAwMiAxNC42NTY2IDExLjEwMDIgMTUuODI4MSAxMi4yNzE3QzE2Ljk5OTcgMTMuNDQzMyAxNi45OTk3IDE1LjM0MjggMTUuODI4MSAxNi41MTQ0QzE0LjY1NjYgMTcuNjg2IDEyLjc1NzEgMTcuNjg2IDExLjU4NTUgMTYuNTE0NFoiIGZpbGw9IndoaXRlIi8+CjwvZz4KPGRlZnM+CjxjbGlwUGF0aCBpZD0iY2xpcDBfMTAyXzI4MyI+CjxyZWN0IHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgZmlsbD0id2hpdGUiLz4KPC9jbGlwUGF0aD4KPC9kZWZzPgo8L3N2Zz4=");
+  }
+
+  :root {
+    --diogo-hamburger-old: url("data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIG1lZXQiIGZvY3VzYWJsZT0iZmFsc2UiIGNsYXNzPSJzdHlsZS1zY29wZSB5dC1pY29uIiBzdHlsZT0icG9pbnRlci1ldmVudHM6IG5vbmU7IGRpc3BsYXk6IGJsb2NrOyB3aWR0aDogMTAwJTsgaGVpZ2h0OiAxMDAlOyI+PGcgY2xhc3M9InN0eWxlLXNjb3BlIHl0LWljb24iPjxwYXRoIGQ9Ik0yMSw2SDNWNWgxOFY2eiBNMjEsMTFIM3YxaDE4VjExeiBNMjEsMTdIM3YxaDE4VjE3eiIgY2xhc3M9InN0eWxlLXNjb3BlIHl0LWljb24iPjwvcGF0aD48L2c+PC9zdmc+");
+  }
+
+  :root {
+    --diogo-bell-all: url("https://fonts.gstatic.com/s/i/short-term/release/youtube_fill/svg/bell_on_24px.svg");
+    --diogo-bell-none: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTM2IDI5LjQ2NVYyMWMwLTYuNjI3LTUuMzczLTEyLTEyLTEyLTIuNDEgMC00LjY1My43MS02LjUzMiAxLjkzMmwxLjQ1MiAxLjQ1M0E5Ljk1IDkuOTUgMCAwIDEgMjQgMTFjNS41MjMgMCAxMCA0LjQ3NyAxMCAxMHY2LjQ2NXpNMTUuMzg1IDE1LjkyQTkuOTUgOS45NSAwIDAgMCAxNCAyMXYxMC40MTRsLTQgNFYzNmgyNS40NjRsMiAySDh2LTMuNDE0bDQtNFYyMWMwLTIuNDEuNzEtNC42NTIgMS45MzItNi41MzJ6IiBmaWxsPSIjZmZmIi8+PHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Im00MC4yOTMgNDEuNzA3LTM0LTM0IDEuNDE0LTEuNDE0IDM0IDM0eiIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0yMCA4YTQgNCAwIDAgMSA4IDB2MmgtOHptOCAzMmE0IDQgMCAwIDEtOCAweiIgZmlsbD0iI2ZmZiIvPjwvc3ZnPg==");
+    --diogo-bell-unsub: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTI2IDlhNyA3IDAgMSAwIDAgMTQgNyA3IDAgMCAwIDAtMTRtLTkgN2E5IDkgMCAxIDEgMTggMCA5IDkgMCAwIDEtMTggMCIgZmlsbD0iI2ZmZiIvPjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNMTMuOTggMjcuOThBMTcgMTcgMCAwIDEgNDMgNDB2MUg5di0xYTE3IDE3IDAgMCAxIDQuOTgtMTIuMDJNMjYgMjVhMTUgMTUgMCAwIDAtMTQuOTY3IDE0aDI5LjkzNEExNSAxNSAwIDAgMCAyNiAyNSIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik00IDIyaDEwdjJINHoiIGZpbGw9IiNmZmYiLz48L3N2Zz4=");
+  }
+
+  :root {
+    --diogo-sidebar-history: url("https://fonts.gstatic.com/s/i/short-term/release/youtube_outline/svg/arrow_time_24px.svg");
+    --diogo-sidebar-playlists: url("https://fonts.gstatic.com/s/i/short-term/release/youtube_outline/svg/list_play_arrow_24px.svg");
+    --diogo-sidebar-watch-later: url("https://fonts.gstatic.com/s/i/short-term/release/youtube_outline/svg/clock_24px.svg");
+    --diogo-sidebar-liked: url("https://fonts.gstatic.com/s/i/short-term/release/youtube_outline/svg/thumb_up_24px.svg");
+    --diogo-sidebar-my-videos: url("https://fonts.gstatic.com/s/i/short-term/release/youtube_outline/svg/my_videos_24px.svg");
+    --diogo-sidebar-downloads: url("https://fonts.gstatic.com/s/i/short-term/release/youtube_outline/svg/download_24px.svg");
+    --diogo-sidebar-clips: url("https://fonts.gstatic.com/s/i/short-term/release/youtube_outline/svg/scissors_24px.svg");
+    --diogo-sidebar-gaming: url("https://fonts.gstatic.com/s/i/short-term/release/youtube_outline/svg/tic_tac_toe_24px.svg");
+  }
+
+  :root {
+    --diogo-sidebar-playlists-fill: url("https://fonts.gstatic.com/s/i/short-term/release/youtube_fill/svg/list_play_arrow_24px.svg");
+    --diogo-sidebar-watch-later-fill: url("https://fonts.gstatic.com/s/i/short-term/release/youtube_fill/svg/clock_24px.svg");
+    --diogo-sidebar-liked-fill: url("https://fonts.gstatic.com/s/i/short-term/release/youtube_fill/svg/thumb_up_24px.svg");
+    --diogo-sidebar-my-videos-fill: url("https://fonts.gstatic.com/s/i/short-term/release/youtube_fill/svg/my_videos_24px.svg");
+    --diogo-sidebar-downloads-fill: url("https://fonts.gstatic.com/s/i/short-term/release/youtube_fill/svg/download_24px.svg");
+    --diogo-sidebar-clips-fill: url("https://fonts.gstatic.com/s/i/short-term/release/youtube_fill/svg/scissors_24px.svg");
+    --diogo-sidebar-gaming-fill: url("https://fonts.gstatic.com/s/i/short-term/release/youtube_fill/svg/tic_tac_toe_24px.svg");
+    --diogo-sidebar-subscriptions: url("https://fonts.gstatic.com/s/i/short-term/release/youtube_outline/svg/subscriptions_24px.svg");
+    --diogo-sidebar-subscriptions-fill: url("https://fonts.gstatic.com/s/i/short-term/release/youtube_fill/svg/subscriptions_24px.svg");
+    --diogo-sidebar-music: url("https://fonts.gstatic.com/s/i/short-term/release/youtube_outline/svg/music_24px.svg");
+    --diogo-sidebar-music-fill: url("https://fonts.gstatic.com/s/i/short-term/release/youtube_fill/svg/music_24px.svg");
+    --diogo-sidebar-movies: url("https://fonts.gstatic.com/s/i/short-term/release/youtube_outline/svg/youtube_originals_24px.svg");
+    --diogo-sidebar-movies-fill: url("https://fonts.gstatic.com/s/i/short-term/release/youtube_fill/svg/youtube_originals_24px.svg");
+    --diogo-sidebar-live: url("https://fonts.gstatic.com/s/i/short-term/release/youtube_outline/svg/radar_live_24px.svg");
+    --diogo-sidebar-live-fill: url("https://fonts.gstatic.com/s/i/short-term/release/youtube_fill/svg/radar_live_24px.svg");
+    --diogo-sidebar-games: url("https://fonts.gstatic.com/s/i/short-term/release/youtube_outline/svg/gaming_24px.svg");
+    --diogo-sidebar-games-fill: url("https://fonts.gstatic.com/s/i/short-term/release/youtube_fill/svg/gaming_24px.svg");
+    --diogo-sidebar-news: url("https://fonts.gstatic.com/s/i/short-term/release/youtube_outline/svg/news_24px.svg");
+    --diogo-sidebar-news-fill: url("https://fonts.gstatic.com/s/i/short-term/release/youtube_fill/svg/news_24px.svg");
+    --diogo-sidebar-sports: url("https://fonts.gstatic.com/s/i/short-term/release/youtube_outline/svg/trophy_24px.svg");
+    --diogo-sidebar-sports-fill: url("https://fonts.gstatic.com/s/i/short-term/release/youtube_fill/svg/trophy_24px.svg");
+    --diogo-sidebar-learning: url("https://fonts.gstatic.com/s/i/short-term/release/youtube_outline/svg/lightbulb_24px.svg");
+    --diogo-sidebar-learning-fill: url("https://fonts.gstatic.com/s/i/short-term/release/youtube_fill/svg/lightbulb_24px.svg");
+    --diogo-sidebar-chevron-down: url("https://fonts.gstatic.com/s/i/short-term/release/youtube_outline/svg/chevron_down_24px.svg");
+    --diogo-sidebar-chevron-up: url("https://fonts.gstatic.com/s/i/short-term/release/youtube_outline/svg/chevron_up_24px.svg");
+    --diogo-create-old: url("https://fonts.gstatic.com/s/i/short-term/release/youtube_outline/svg/add_24px.svg");
+  }
+
+  :root {
+    --diogo-bell-personalized: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTEwIDIwSDE0QzE0IDIxLjEgMTMuMSAyMiAxMiAyMkMxMC45IDIyIDEwIDIxLjEgMTAgMjBaTTIwIDE3LjM1VjE5SDRWMTcuMzVMNiAxNS40N1YxMC4zMkM2IDcuNDAwMDQgNy41NiA1LjEwMDA0IDEwIDQuMzQwMDRWMy45NjAwNEMxMCAyLjU0MDA0IDExLjQ5IDEuNDYwMDQgMTIuOTkgMi4yMDAwNEMxMy42NCAyLjUyMDA0IDE0IDMuMjMwMDQgMTQgMy45NjAwNFY0LjM1MDA0QzE2LjQ0IDUuMTAwMDQgMTggNy40MTAwNCAxOCAxMC4zM1YxNS40OEwyMCAxNy4zNVpNMTkgMTcuNzdMMTcgMTUuODlWMTAuNDJDMTcgNy45NTAwNCAxNS44MSA2LjA2MDA0IDEzLjg3IDUuMzIwMDRDMTIuNjEgNC43OTAwNCAxMS4yMyA0LjgyMDA0IDEwLjAzIDUuMzUwMDRDOC4xNSA2LjExMDA0IDcgNy45OTAwNCA3IDEwLjQyVjE1Ljg5TDUgMTcuNzdWMThIMTlWMTcuNzdaIiBmaWxsPSJ3aGl0ZSIvPgo8L3N2Zz4K");
+  }
+
+  :root {
+    --diogo-mini-you-outline: url("https://fonts.gstatic.com/s/i/short-term/release/youtube_outline/svg/person_circle_24px.svg");
+    --diogo-mini-you-fill: url("https://fonts.gstatic.com/s/i/short-term/release/youtube_fill/svg/person_circle_24px.svg");
+  }
+
+  :root {
+    --diogo-sidebar-report-history: url("https://fonts.gstatic.com/s/i/short-term/release/youtube_outline/svg/flag_24px.svg");
+    --diogo-sidebar-report-history-fill: url("https://fonts.gstatic.com/s/i/short-term/release/youtube_fill/svg/flag_24px.svg");
+  }
+
+  html[dark] {
+    scrollbar-color: #555 #1a1a1a;
+  }
+
+  yt-touch-feedback-shape,
+  tp-yt-paper-ripple {
+    display: none !important;
+  }
+
+  :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) > div {
+    background-color: var(--yt-oldicon-bg, transparent) !important;
+    -webkit-mask-image: var(--yt-oldicon-mask) !important;
+    -webkit-mask-repeat: no-repeat !important;
+    -webkit-mask-position: center !important;
+    -webkit-mask-size: contain !important;
+    mask-image: var(--yt-oldicon-mask) !important;
+    mask-repeat: no-repeat !important;
+    mask-position: center !important;
+    mask-size: contain !important;
+  }
+
+  :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) > div > svg {
+    opacity: var(--yt-oldicon-hide-svg, 1) !important;
+  }
+
+  button[aria-label="Menú de acciones"] :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) > div,
+  button[aria-label="Action menu"] :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) > div {
+    background-color: currentColor !important;
+    -webkit-mask-image: var(--diogo_yt_dots_v) !important;
+    -webkit-mask-repeat: no-repeat !important;
+    -webkit-mask-position: center !important;
+    -webkit-mask-size: contain !important;
+    mask-image: var(--diogo_yt_dots_v) !important;
+    mask-repeat: no-repeat !important;
+    mask-position: center !important;
+    mask-size: contain !important;
+  }
+
+  button[aria-label="Menú de acciones"] :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) svg,
+  button[aria-label="Action menu"] :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) svg {
+    opacity: 0 !important;
+  }
+
+  :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape):has(svg path[d^="M12 4a2 2 0 100 4"]) svg {
+    display: inherit !important;
+  }
+
+  :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape):has(svg path[d^="M12 4a2 2 0 100 4"]) {
+    display: inline-block !important;
+  }
+
+  :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape):has(svg path[d^="M12 4a2 2 0 100 4"]) > div {
+    background: none !important;
+    -webkit-mask: none !important;
+    mask: none !important;
+  }
+
+  yt-icon svg path[d^="M12 4a2 2 0 100 4"] {
+    d: path("M12,16.5c0.83,0,1.5,0.67,1.5,1.5s-0.67,1.5-1.5,1.5s-1.5-0.67-1.5-1.5S11.17,16.5,12,16.5z M10.5,12c0,0.83,0.67,1.5,1.5,1.5s1.5-0.67,1.5-1.5s-0.67-1.5-1.5-1.5S10.5,11.17,10.5,12z M10.5,6c0,0.83,0.67,1.5,1.5,1.5s1.5-0.67,1.5-1.5S12.83,4.5,12,4.5S10.5,5.17,10.5,6z") !important;
+  }
+
+  ytd-download-button-renderer button[aria-label="Descargar"],
+  ytd-download-button-renderer button[aria-label="Download"] {
+    --yt-oldicon-mask: var(--yt-old-download);
+    --yt-oldicon-bg: currentColor;
+    --yt-oldicon-hide-svg: 0;
+  }
+
+  ytd-masthead ytd-button-renderer:has(button[aria-label="Create"]) button {
+    border-radius: 2px !important;
+    background-color: #393939 !important;
+    text-transform: uppercase !important;
+  }
+
+  ytd-masthead {
+    background-color: #1a1a1a !important;
+  }
+
+  ytd-guide-renderer,
+  #guide-content,
+  tp-yt-app-drawer#guide #guide-inner-content {
+    background-color: #1a1a1a !important;
+  }
+
+  ytd-mini-guide-renderer {
+    background-color: #1a1a1a !important;
+  }
+
+  #logo-container .logo,
+  .footer-logo-icon,
+  #logo-icon,
+  #logo-icon-container {
+    width: 98px !important;
+    margin-left: 5px;
+    margin-right: 5px;
+    content: url("data:image/svg+xml,%3Csvg xmlns:dc='http://purl.org/dc/elements/1.1/' xmlns:cc='http://creativecommons.org/ns%23' xmlns:rdf='http://www.w3.org/1999/02/22-rdf-syntax-ns%23' xmlns:svg='http://www.w3.org/2000/svg' xmlns='http://www.w3.org/2000/svg' id='SVGRoot' version='1.1' viewBox='0 0 846 174' height='80px' width='391px'%3E%3Cdefs id='defs855'%3E%3Cstyle id='style2' /%3E%3C/defs%3E%3Cmetadata id='metadata858'%3E%3Crdf:RDF%3E%3Ccc:Work rdf:about=''%3E%3Cdc:format%3Eimage/svg+xml%3C/dc:format%3E%3Cdc:type rdf:resource='http://purl.org/dc/dcmitype/StillImage' /%3E%3Cdc:title%3E%3C/dc:title%3E%3C/cc:Work%3E%3C/rdf:RDF%3E%3C/metadata%3E%3Cg id='layer1'%3E%3Cg transform='translate(0,0.36)' data-name='Layer 2' id='Layer_2'%3E%3Cg data-name='Layer 1' id='Layer_1-2'%3E%3Cpath style='fill:%23ff0000' id='path6' d='M 242.88,27.11 A 31.07,31.07 0 0 0 220.95,5.18 C 201.6,0 124,0 124,0 124,0 46.46,0 27.11,5.18 A 31.07,31.07 0 0 0 5.18,27.11 C 0,46.46 0,86.82 0,86.82 c 0,0 0,40.36 5.18,59.71 a 31.07,31.07 0 0 0 21.93,21.93 c 19.35,5.18 96.92,5.18 96.92,5.18 0,0 77.57,0 96.92,-5.18 a 31.07,31.07 0 0 0 21.93,-21.93 c 5.18,-19.35 5.18,-59.71 5.18,-59.71 0,0 0,-40.36 -5.18,-59.71 z' /%3E%3Cpath style='fill:%23ffffff' id='path8' d='M 99.22,124.03 163.67,86.82 99.22,49.61 Z' /%3E%3Cpath style='fill:%23282828' id='path10' d='m 358.29,55.1 v 6 c 0,30 -13.3,47.53 -42.39,47.53 h -4.43 v 52.5 H 287.71 V 12.36 H 318 c 27.7,0 40.29,11.71 40.29,42.74 z m -25,2.13 c 0,-21.64 -3.9,-26.78 -17.38,-26.78 h -4.43 v 60.48 h 4.08 c 12.77,0 17.74,-9.22 17.74,-29.26 z m 81.22,-6.56 -1.24,28.2 c -10.11,-2.13 -18.45,-0.53 -22.17,6 v 76.26 H 367.52 V 52.44 h 18.8 L 388.45,76 h 0.89 c 2.48,-17.2 10.46,-25.89 20.75,-25.89 a 22.84,22.84 0 0 1 4.42,0.56 z M 441.64,115 v 5.5 c 0,19.16 1.06,25.72 9.22,25.72 7.8,0 9.58,-6 9.75,-18.44 l 21.1,1.24 c 1.6,23.41 -10.64,33.87 -31.39,33.87 -25.18,0 -32.63,-16.49 -32.63,-46.46 v -19 c 0,-31.57 8.34,-47 33.34,-47 25.18,0 31.57,13.12 31.57,45.93 V 115 Z m 0,-22.35 v 7.8 h 17.91 V 92.7 c 0,-20 -1.42,-25.72 -9,-25.72 -7.58,0 -8.91,5.86 -8.91,25.72 z M 604.45,79 v 82.11 H 580 V 80.82 c 0,-8.87 -2.31,-13.3 -7.63,-13.3 -4.26,0 -8.16,2.48 -10.82,7.09 a 35.59,35.59 0 0 1 0.18,4.43 v 82.11 H 537.24 V 80.82 c 0,-8.87 -2.31,-13.3 -7.63,-13.3 -4.26,0 -8,2.48 -10.64,6.92 v 86.72 H 494.5 V 52.44 h 19.33 L 516,66.28 h 0.35 c 5.5,-10.46 14.37,-16.14 24.83,-16.14 10.29,0 16.14,5.14 18.8,14.37 5.68,-9.4 14.19,-14.37 23.94,-14.37 14.86,0 20.53,10.64 20.53,28.86 z m 12.24,-54.4 c 0,-11.71 4.26,-15.07 13.3,-15.07 9.22,0 13.3,3.9 13.3,15.07 0,12.06 -4.08,15.08 -13.3,15.08 -9.04,-0.01 -13.3,-3.02 -13.3,-15.08 z m 1.42,27.84 h 23.41 v 108.72 h -23.41 z m 103.39,0 v 108.72 h -19.15 l -2.13,-13.3 h -0.53 c -5.5,10.64 -13.48,15.07 -23.41,15.07 -14.54,0 -21.11,-9.22 -21.11,-29.26 V 52.44 h 24.47 v 79.81 c 0,9.58 2,13.48 6.92,13.48 A 12.09,12.09 0 0 0 697,138.81 V 52.44 Z M 845.64,79 v 82.11 H 821.17 V 80.82 c 0,-8.87 -2.31,-13.3 -7.63,-13.3 -4.26,0 -8.16,2.48 -10.82,7.09 A 35.59,35.59 0 0 1 802.9,79 v 82.11 H 778.43 V 80.82 c 0,-8.87 -2.31,-13.3 -7.63,-13.3 -4.26,0 -8,2.48 -10.64,6.92 v 86.72 H 735.69 V 52.44 H 755 l 2.13,13.83 h 0.35 c 5.5,-10.46 14.37,-16.14 24.83,-16.14 10.29,0 16.14,5.14 18.8,14.37 5.68,-9.4 14.19,-14.37 23.94,-14.37 14.95,0.01 20.59,10.65 20.59,28.87 z' /%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/svg%3E%0A") !important;
+  }
+
+  html[dark] #logo-icon,
+  html[dark] #logo-icon-container {
+    width: 98px !important;
+    content: url("data:image/svg+xml,%3Csvg xmlns:dc='http://purl.org/dc/elements/1.1/' xmlns:cc='http://creativecommons.org/ns%23' xmlns:rdf='http://www.w3.org/1999/02/22-rdf-syntax-ns%23' xmlns:svg='http://www.w3.org/2000/svg' xmlns='http://www.w3.org/2000/svg' id='SVGRoot' version='1.1' viewBox='0 0 846 174' height='24px' width='98px'%3E%3Cdefs id='defs855'%3E%3Cstyle id='style2' /%3E%3C/defs%3E%3Cmetadata id='metadata858'%3E%3Crdf:RDF%3E%3Ccc:Work rdf:about=''%3E%3Cdc:format%3Eimage/svg+xml%3C/dc:format%3E%3Cdc:type rdf:resource='http://purl.org/dc/dcmitype/StillImage' /%3E%3Cdc:title%3E%3C/dc:title%3E%3C/cc:Work%3E%3C/rdf:RDF%3E%3C/metadata%3E%3Cg id='layer1'%3E%3Cg transform='translate(0,0.36)' data-name='Layer 2' id='Layer_2'%3E%3Cg data-name='Layer 1' id='Layer_1-2'%3E%3Cpath style='fill:%23ff0000' id='path6' d='M 242.88,27.11 A 31.07,31.07 0 0 0 220.95,5.18 C 201.6,0 124,0 124,0 124,0 46.46,0 27.11,5.18 A 31.07,31.07 0 0 0 5.18,27.11 C 0,46.46 0,86.82 0,86.82 c 0,0 0,40.36 5.18,59.71 a 31.07,31.07 0 0 0 21.93,21.93 c 19.35,5.18 96.92,5.18 96.92,5.18 0,0 77.57,0 96.92,-5.18 a 31.07,31.07 0 0 0 21.93,-21.93 c 5.18,-19.35 5.18,-59.71 5.18,-59.71 0,0 0,-40.36 -5.18,-59.71 z' /%3E%3Cpath style='fill:%23ffffff' id='path8' d='M 99.22,124.03 163.67,86.82 99.22,49.61 Z' /%3E%3Cpath style='fill:%23ffffff' id='path10' d='m 358.29,55.1 v 6 c 0,30 -13.3,47.53 -42.39,47.53 h -4.43 v 52.5 H 287.71 V 12.36 H 318 c 27.7,0 40.29,11.71 40.29,42.74 z m -25,2.13 c 0,-21.64 -3.9,-26.78 -17.38,-26.78 h -4.43 v 60.48 h 4.08 c 12.77,0 17.74,-9.22 17.74,-29.26 z m 81.22,-6.56 -1.24,28.2 c -10.11,-2.13 -18.45,-0.53 -22.17,6 v 76.26 H 367.52 V 52.44 h 18.8 L 388.45,76 h 0.89 c 2.48,-17.2 10.46,-25.89 20.75,-25.89 a 22.84,22.84 0 0 1 4.42,0.56 z M 441.64,115 v 5.5 c 0,19.16 1.06,25.72 9.22,25.72 7.8,0 9.58,-6 9.75,-18.44 l 21.1,1.24 c 1.6,23.41 -10.64,33.87 -31.39,33.87 -25.18,0 -32.63,-16.49 -32.63,-46.46 v -19 c 0,-31.57 8.34,-47 33.34,-47 25.18,0 31.57,13.12 31.57,45.93 V 115 Z m 0,-22.35 v 7.8 h 17.91 V 92.7 c 0,-20 -1.42,-25.72 -9,-25.72 -7.58,0 -8.91,5.86 -8.91,25.72 z M 604.45,79 v 82.11 H 580 V 80.82 c 0,-8.87 -2.31,-13.3 -7.63,-13.3 -4.26,0 -8.16,2.48 -10.82,7.09 a 35.59,35.59 0 0 1 0.18,4.43 v 82.11 H 537.24 V 80.82 c 0,-8.87 -2.31,-13.3 -7.63,-13.3 -4.26,0 -8,2.48 -10.64,6.92 v 86.72 H 494.5 V 52.44 h 19.33 L 516,66.28 h 0.35 c 5.5,-10.46 14.37,-16.14 24.83,-16.14 10.29,0 16.14,5.14 18.8,14.37 5.68,-9.4 14.19,-14.37 23.94,-14.37 14.86,0 20.53,10.64 20.53,28.86 z m 12.24,-54.4 c 0,-11.71 4.26,-15.07 13.3,-15.07 9.22,0 13.3,3.9 13.3,15.07 0,12.06 -4.08,15.08 -13.3,15.08 -9.04,-0.01 -13.3,-3.02 -13.3,-15.08 z m 1.42,27.84 h 23.41 v 108.72 h -23.41 z m 103.39,0 v 108.72 h -19.15 l -2.13,-13.3 h -0.53 c -5.5,10.64 -13.48,15.07 -23.41,15.07 -14.54,0 -21.11,-9.22 -21.11,-29.26 V 52.44 h 24.47 v 79.81 c 0,9.58 2,13.48 6.92,13.48 A 12.09,12.09 0 0 0 697,138.81 V 52.44 Z M 845.64,79 v 82.11 H 821.17 V 80.82 c 0,-8.87 -2.31,-13.3 -7.63,-13.3 -4.26,0 -8.16,2.48 -10.82,7.09 A 35.59,35.59 0 0 1 802.9,79 v 82.11 H 778.43 V 80.82 c 0,-8.87 -2.31,-13.3 -7.63,-13.3 -4.26,0 -8,2.48 -10.64,6.92 v 86.72 H 735.69 V 52.44 H 755 l 2.13,13.83 h 0.35 c 5.5,-10.46 14.37,-16.14 24.83,-16.14 10.29,0 16.14,5.14 18.8,14.37 5.68,-9.4 14.19,-14.37 23.94,-14.37 14.95,0.01 20.59,10.65 20.59,28.87 z' /%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/svg%3E%0A") !important;
+  }
+
+  ytd-topbar-menu-button-renderer button,
+  ytd-notification-topbar-button-renderer button {
+    border-radius: /*[[avatarRadius]]*/ !important;
+  }
+
+  html:not([dark]) ytd-masthead,
+  html:not([dark]) ytd-guide-renderer,
+  html:not([dark]) #guide-content,
+  html:not([dark]) tp-yt-app-drawer#guide #guide-inner-content,
+  html:not([dark]) ytd-mini-guide-renderer {
+    background-color: #fff !important;
+  }
+
+  html:not([dark]) ytd-masthead ytd-button-renderer:has(button[aria-label="Create"]) button {
+    background-color: #ececec !important;
+  }
+
+  #guide-renderer ytd-guide-entry-renderer#header-entry a#endpoint[href*="/feed/subscriptions"] yt-icon.guide-icon {
+    display: none !important;
+  }
+
+  #guide-renderer ytd-guide-entry-renderer#header-entry a#endpoint:is([href*="/feed/subscriptions"], [href*="/feed/you"]) yt-icon.arrow-icon {
+    --yt-oldicon-mask: var(--diogo-sidebar-chevron-right-old) !important;
+    --yt-oldicon-bg: currentColor !important;
+    --yt-oldicon-hide-svg: 0 !important;
+  }
+
+  #guide-renderer ytd-guide-collapsible-section-entry-renderer:has( ytd-guide-entry-renderer#header-entry a#endpoint[href*="/feed/you"] ) ytd-guide-entry-renderer:not(#header-entry) a#endpoint:is([href*="/@"], [href*="/channel/"]):not([href*="studio.youtube.com"]) yt-icon.guide-icon {
+    --yt-oldicon-mask: var(--diogo-sidebar-channel-old);
+    --yt-oldicon-bg: currentColor;
+    --yt-oldicon-hide-svg: 0;
+  }
+
+  #guide-renderer ytd-guide-entry-renderer a#endpoint[href*="studio.youtube.com"][href*="/content"] yt-icon.guide-icon {
+    --yt-oldicon-mask: var(--diogo-sidebar-my-videos);
+    --yt-oldicon-bg: currentColor;
+    --yt-oldicon-hide-svg: 0;
+  }
+
+  #guide-renderer ytd-guide-entry-renderer a#endpoint:is([title="Principal"],[title="Home"],[aria-label="Principal"],[aria-label="Home"]) yt-icon.guide-icon svg path,
+  ytd-mini-guide-entry-renderer a#endpoint:is([title="Principal"],[title="Home"],[aria-label="Principal"],[aria-label="Home"]) yt-icon.guide-icon svg path {
+    d: path("M12,4.33l7,6.12V20H15V14H9v6H5V10.45l7-6.12M12,3,4,10V21h6V15h4v6h6V10L12,3Z") !important;
+  }
+
+  #guide-renderer ytd-guide-entry-renderer[active] a#endpoint:is([title="Principal"],[title="Home"],[aria-label="Principal"],[aria-label="Home"]) yt-icon.guide-icon svg path,
+  ytd-mini-guide-entry-renderer a#endpoint:is([title="Principal"],[title="Home"],[aria-label="Principal"],[aria-label="Home"])[aria-selected="true"] yt-icon.guide-icon svg path,
+  #guide-renderer ytd-guide-entry-renderer a#endpoint:is([title="Principal"],[title="Home"],[aria-label="Principal"],[aria-label="Home"])[aria-current="page"] yt-icon.guide-icon svg path,
+  ytd-mini-guide-entry-renderer a#endpoint:is([title="Principal"],[title="Home"],[aria-label="Principal"],[aria-label="Home"])[aria-current="page"] yt-icon.guide-icon svg path {
+    d: path("M4,10V21h6V15h4v6h6V10L12,3Z") !important;
+  }
+
+  #guide-renderer ytd-guide-entry-renderer a#endpoint:is([title="Shorts"],[aria-label="Shorts"]) yt-icon.guide-icon svg path,
+  ytd-mini-guide-entry-renderer a#endpoint:is([title="Shorts"],[aria-label="Shorts"]) yt-icon.guide-icon svg path {
+    d: path("M10 14.65v-5.3L15 12l-5 2.65zm7.77-4.33c-.77-.32-1.2-.5-1.2-.5L18 9.06c1.84-.96 2.53-3.23 1.56-5.06s-3.24-2.53-5.07-1.56L6 6.94c-1.29.68-2.07 2.04-2 3.49.07 1.42.93 2.67 2.22 3.25.03.01 1.2.5 1.2.5L6 14.93c-1.83.97-2.53 3.24-1.56 5.07.97 1.83 3.24 2.53 5.07 1.56l8.5-4.5c1.29-.68 2.06-2.04 1.99-3.49-.07-1.42-.94-2.68-2.23-3.25zm-.23 5.86l-8.5 4.5c-1.34.71-3.01.2-3.72-1.14-.71-1.34-.2-3.01 1.14-3.72l2.04-1.08v-1.21l-.69-.28-1.11-.46c-.99-.41-1.65-1.35-1.7-2.41-.05-1.06.52-2.06 1.46-2.56l8.5-4.5c1.34-.71 3.01-.2 3.72 1.14.71 1.34.2 3.01-1.14 3.72L15.5 9.26v1.21l1.8.74c.99.41 1.65 1.35 1.7 2.41.05 1.06-.52 2.06-1.46 2.56z") !important;
+  }
+
+  #guide-renderer ytd-guide-entry-renderer[active] a#endpoint:is([title="Shorts"],[aria-label="Shorts"]) yt-icon.guide-icon svg path,
+  ytd-mini-guide-entry-renderer a#endpoint:is([title="Shorts"],[aria-label="Shorts"])[aria-selected="true"] yt-icon.guide-icon svg path,
+  #guide-renderer ytd-guide-entry-renderer a#endpoint:is([title="Shorts"],[aria-label="Shorts"])[aria-current="page"] yt-icon.guide-icon svg path,
+  ytd-mini-guide-entry-renderer a#endpoint:is([title="Shorts"],[aria-label="Shorts"])[aria-current="page"] yt-icon.guide-icon svg path {
+    d: path("M17.77 10.32c-.77-.32-1.2-.5-1.2-.5L18 9.06c1.84-.96 2.53-3.23 1.56-5.06s-3.24-2.53-5.07-1.56L6 6.94c-1.29.68-2.07 2.04-2 3.49.07 1.42.93 2.67 2.22 3.25.03.01 1.2.5 1.2.5L6 14.93c-1.83.97-2.53 3.24-1.56 5.07.97 1.83 3.24 2.53 5.07 1.56l8.5-4.5c1.29-.68 2.06-2.04 1.99-3.49-.07-1.42-.94-2.68-2.23-3.25zM10 14.65v-5.3L15 12l-5 2.65z") !important;
+  }
+
+  yt-searchbox button.ytSearchboxComponentSearchButton :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) > div,
+  #search-button-narrow :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) > div {
+    background-color: currentColor !important;
+    -webkit-mask-image: var(--yt-old-search-icon) !important;
+    -webkit-mask-repeat: no-repeat !important;
+    -webkit-mask-position: center !important;
+    -webkit-mask-size: 24px 24px !important;
+    mask-image: var(--yt-old-search-icon) !important;
+    mask-repeat: no-repeat !important;
+    mask-position: center !important;
+    mask-size: 24px 24px !important;
+  }
+
+  yt-searchbox button.ytSearchboxComponentSearchButton :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) svg,
+  #search-button-narrow :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) svg {
+    opacity: 0 !important;
+  }
+
+  #voice-search-button :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) > div {
+    background-color: currentColor !important;
+    -webkit-mask-image: var(--yt-old-mic-icon) !important;
+    -webkit-mask-repeat: no-repeat !important;
+    -webkit-mask-position: center !important;
+    -webkit-mask-size: 24px 24px !important;
+    mask-image: var(--yt-old-mic-icon) !important;
+    mask-repeat: no-repeat !important;
+    mask-position: center !important;
+    mask-size: 24px 24px !important;
+  }
+
+  #voice-search-button :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) svg {
+    opacity: 0 !important;
+  }
+
+  button.ytSearchboxComponentClearButton :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) > div,
+  .ytSearchboxComponentClearButtonIcon :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) > div,
+  yt-searchbox button[aria-label*="Borrar"] :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) > div,
+  yt-searchbox button[aria-label*="Clear"] :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) > div {
+    background-color: currentColor !important;
+    -webkit-mask-image: var(--yt-old-x-icon) !important;
+    -webkit-mask-repeat: no-repeat !important;
+    -webkit-mask-position: center !important;
+    -webkit-mask-size: 24px 24px !important;
+    mask-image: var(--yt-old-x-icon) !important;
+    mask-repeat: no-repeat !important;
+    mask-position: center !important;
+    mask-size: 24px 24px !important;
+  }
+
+  button.ytSearchboxComponentClearButton :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) svg,
+  .ytSearchboxComponentClearButtonIcon :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) svg {
+    opacity: 0 !important;
+  }
+
+  ytd-notification-topbar-button-renderer,
+  ytd-notification-topbar-button-renderer #button,
+  ytd-notification-topbar-button-renderer tp-yt-paper-icon-button,
+  ytd-notification-topbar-button-renderer yt-icon-button {
+    --yt-oldicon-mask: var(--diogo_yt_bell_old) !important;
+    --yt-oldicon-bg: currentColor !important;
+    --yt-oldicon-hide-svg: 0 !important;
+  }
+
+  ytd-notification-topbar-button-renderer :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) > div {
+    background-color: currentColor !important;
+    mask: var(--diogo_yt_bell_old) no-repeat center / 28px !important;
+  }
+
+  ytd-notification-topbar-button-renderer :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) svg {
+    opacity: 0 !important;
+  }
+
+  yt-icon-button#guide-button #guide-icon svg path[d^="M20 5H4a1 1 0 000 2h16a1 1 0 100-2Z"] {
+    d: path("M21,6H3V5h18V6z M21,11H3v1h18V11z M21,17H3v1h18V17z") !important;
+  }
+
+  #guide-renderer a#endpoint[href*="/feed/history"] {
+    --yt-oldicon-mask: var(--diogo-sidebar-history);
+    --yt-oldicon-bg: currentColor;
+    --yt-oldicon-hide-svg: 0;
+  }
+
+  #guide-renderer a#endpoint[href*="/feed/playlists"] {
+    --yt-oldicon-mask: var(--diogo-sidebar-playlists);
+    --yt-oldicon-bg: currentColor;
+    --yt-oldicon-hide-svg: 0;
+  }
+
+  #guide-renderer a#endpoint[href*="playlist?list=WL"] {
+    --yt-oldicon-mask: var(--diogo-sidebar-watch-later);
+    --yt-oldicon-bg: currentColor;
+    --yt-oldicon-hide-svg: 0;
+  }
+
+  #guide-renderer a#endpoint[href*="playlist?list=LL"] {
+    --yt-oldicon-mask: var(--diogo-sidebar-liked);
+    --yt-oldicon-bg: currentColor;
+    --yt-oldicon-hide-svg: 0;
+  }
+
+  #guide-renderer a#endpoint[href*="studio.youtube.com"][href$="/videos"] {
+    --yt-oldicon-mask: var(--diogo-sidebar-my-videos);
+    --yt-oldicon-bg: currentColor;
+    --yt-oldicon-hide-svg: 0;
+  }
+
+  #guide-renderer a#endpoint[href*="/feed/downloads"] {
+    --yt-oldicon-mask: var(--diogo-sidebar-downloads);
+    --yt-oldicon-bg: currentColor;
+    --yt-oldicon-hide-svg: 0;
+  }
+
+  #guide-renderer a#endpoint[href*="/feed/clips"] {
+    --yt-oldicon-mask: var(--diogo-sidebar-clips);
+    --yt-oldicon-bg: currentColor;
+    --yt-oldicon-hide-svg: 0;
+  }
+
+  #guide-renderer a#endpoint[href*="/playables/saved"] {
+    --yt-oldicon-mask: var(--diogo-sidebar-gaming);
+    --yt-oldicon-bg: currentColor;
+    --yt-oldicon-hide-svg: 0;
+  }
+
+  #guide-renderer ytd-guide-entry-renderer[active] a#endpoint[href*="/feed/playlists"],
+  #guide-renderer a#endpoint[href*="/feed/playlists"][aria-current="page"] {
+    --yt-oldicon-mask: var(--diogo-sidebar-playlists-fill);
+  }
+
+  #guide-renderer ytd-guide-entry-renderer[active] a#endpoint[href*="playlist?list=WL"],
+  #guide-renderer a#endpoint[href*="playlist?list=WL"][aria-current="page"] {
+    --yt-oldicon-mask: var(--diogo-sidebar-watch-later-fill);
+  }
+
+  #guide-renderer ytd-guide-entry-renderer[active] a#endpoint[href*="playlist?list=LL"],
+  #guide-renderer a#endpoint[href*="playlist?list=LL"][aria-current="page"] {
+    --yt-oldicon-mask: var(--diogo-sidebar-liked-fill);
+  }
+
+  #guide-renderer ytd-guide-entry-renderer[active] a#endpoint[href*="studio.youtube.com"][href$="/videos"],
+  #guide-renderer a#endpoint[href*="studio.youtube.com"][href$="/videos"][aria-current="page"] {
+    --yt-oldicon-mask: var(--diogo-sidebar-my-videos-fill);
+  }
+
+  #guide-renderer ytd-guide-entry-renderer[active] a#endpoint[href*="/feed/downloads"],
+  #guide-renderer a#endpoint[href*="/feed/downloads"][aria-current="page"] {
+    --yt-oldicon-mask: var(--diogo-sidebar-downloads-fill);
+  }
+
+  #guide-renderer ytd-guide-entry-renderer[active] a#endpoint[href*="/feed/clips"],
+  #guide-renderer a#endpoint[href*="/feed/clips"][aria-current="page"] {
+    --yt-oldicon-mask: var(--diogo-sidebar-clips-fill);
+  }
+
+  #guide-renderer ytd-guide-entry-renderer[active] a#endpoint[href*="/playables/saved"],
+  #guide-renderer a#endpoint[href*="/playables/saved"][aria-current="page"] {
+    --yt-oldicon-mask: var(--diogo-sidebar-gaming-fill);
+  }
+
+  #guide-renderer a#endpoint[href*="/feed/subscriptions"] {
+    --yt-oldicon-mask: var(--diogo-sidebar-subscriptions);
+    --yt-oldicon-bg: currentColor;
+    --yt-oldicon-hide-svg: 0;
+  }
+
+  #guide-renderer ytd-guide-entry-renderer[active] a#endpoint[href*="/feed/subscriptions"],
+  #guide-renderer a#endpoint[href*="/feed/subscriptions"][aria-current="page"] {
+    --yt-oldicon-mask: var(--diogo-sidebar-subscriptions-fill);
+  }
+
+  #guide-renderer a#endpoint[href*="/channel/UC-9-kyTW8ZkZNDHQJ6FgpwQ"] {
+    --yt-oldicon-mask: var(--diogo-sidebar-music);
+    --yt-oldicon-bg: currentColor;
+    --yt-oldicon-hide-svg: 0;
+  }
+
+  #guide-renderer a#endpoint[href*="/feed/storefront?bp=ogUCKAU"] {
+    --yt-oldicon-mask: var(--diogo-sidebar-movies);
+    --yt-oldicon-bg: currentColor;
+    --yt-oldicon-hide-svg: 0;
+  }
+
+  #guide-renderer a#endpoint[href*="/channel/UC4R8DWoMoI7CAwX8_LjQHig"] {
+    --yt-oldicon-mask: var(--diogo-sidebar-live);
+    --yt-oldicon-bg: currentColor;
+    --yt-oldicon-hide-svg: 0;
+  }
+
+  #guide-renderer a#endpoint[href*="/gaming"] {
+    --yt-oldicon-mask: var(--diogo-sidebar-games);
+    --yt-oldicon-bg: currentColor;
+    --yt-oldicon-hide-svg: 0;
+  }
+
+  #guide-renderer a#endpoint[href*="/channel/UCYfdidRxbB8Qhf0Nx7ioOYw"] {
+    --yt-oldicon-mask: var(--diogo-sidebar-news);
+    --yt-oldicon-bg: currentColor;
+    --yt-oldicon-hide-svg: 0;
+  }
+
+  #guide-renderer a#endpoint[href*="/channel/UCEgdi0XIXXZ-qJOFPf4JSKw"] {
+    --yt-oldicon-mask: var(--diogo-sidebar-sports);
+    --yt-oldicon-bg: currentColor;
+    --yt-oldicon-hide-svg: 0;
+  }
+
+  #guide-renderer a#endpoint[href*="/channel/UCtFRv9O2AHqOZjjynzrv-xg"] {
+    --yt-oldicon-mask: var(--diogo-sidebar-learning);
+    --yt-oldicon-bg: currentColor;
+    --yt-oldicon-hide-svg: 0;
+  }
+
+  #guide-renderer ytd-guide-entry-renderer[active] a#endpoint[href*="/channel/UC-9-kyTW8ZkZNDHQJ6FgpwQ"],
+  #guide-renderer a#endpoint[href*="/channel/UC-9-kyTW8ZkZNDHQJ6FgpwQ"][aria-current="page"] {
+    --yt-oldicon-mask: var(--diogo-sidebar-music-fill);
+  }
+
+  #guide-renderer ytd-guide-entry-renderer[active] a#endpoint[href*="/feed/storefront?bp=ogUCKAU"],
+  #guide-renderer a#endpoint[href*="/feed/storefront?bp=ogUCKAU"][aria-current="page"] {
+    --yt-oldicon-mask: var(--diogo-sidebar-movies-fill);
+  }
+
+  #guide-renderer ytd-guide-entry-renderer[active] a#endpoint[href*="/channel/UC4R8DWoMoI7CAwX8_LjQHig"],
+  #guide-renderer a#endpoint[href*="/channel/UC4R8DWoMoI7CAwX8_LjQHig"][aria-current="page"] {
+    --yt-oldicon-mask: var(--diogo-sidebar-live-fill);
+  }
+
+  #guide-renderer ytd-guide-entry-renderer[active] a#endpoint[href*="/gaming"],
+  #guide-renderer a#endpoint[href*="/gaming"][aria-current="page"] {
+    --yt-oldicon-mask: var(--diogo-sidebar-games-fill);
+  }
+
+  #guide-renderer ytd-guide-entry-renderer[active] a#endpoint[href*="/channel/UCYfdidRxbB8Qhf0Nx7ioOYw"],
+  #guide-renderer a#endpoint[href*="/channel/UCYfdidRxbB8Qhf0Nx7ioOYw"][aria-current="page"] {
+    --yt-oldicon-mask: var(--diogo-sidebar-news-fill);
+  }
+
+  #guide-renderer ytd-guide-entry-renderer[active] a#endpoint[href*="/channel/UCEgdi0XIXXZ-qJOFPf4JSKw"],
+  #guide-renderer a#endpoint[href*="/channel/UCEgdi0XIXXZ-qJOFPf4JSKw"][aria-current="page"] {
+    --yt-oldicon-mask: var(--diogo-sidebar-sports-fill);
+  }
+
+  #guide-renderer ytd-guide-entry-renderer[active] a#endpoint[href*="/channel/UCtFRv9O2AHqOZjjynzrv-xg"],
+  #guide-renderer a#endpoint[href*="/channel/UCtFRv9O2AHqOZjjynzrv-xg"][aria-current="page"] {
+    --yt-oldicon-mask: var(--diogo-sidebar-learning-fill);
+  }
+
+  #guide-renderer ytd-guide-collapsible-entry-renderer #expander-item a#endpoint[title*="Mostrar"],
+  #guide-renderer ytd-guide-collapsible-section-entry-renderer #expander-item a#endpoint[title*="Mostrar"] {
+    --yt-oldicon-mask: var(--diogo-sidebar-chevron-down);
+    --yt-oldicon-bg: currentColor;
+    --yt-oldicon-hide-svg: 0;
+  }
+
+  #guide-renderer ytd-guide-collapsible-entry-renderer #collapser-item a#endpoint[title*="Mostrar"],
+  #guide-renderer ytd-guide-collapsible-section-entry-renderer #collapser-item a#endpoint[title*="Mostrar"] {
+    --yt-oldicon-mask: var(--diogo-sidebar-chevron-up);
+    --yt-oldicon-bg: currentColor;
+    --yt-oldicon-hide-svg: 0;
+  }
+
+  ytd-masthead ytd-button-renderer button[aria-label="Crear"],
+  ytd-masthead ytd-button-renderer button[aria-label="Create"] {
+    --yt-oldicon-mask: var(--diogo-create-old);
+    --yt-oldicon-bg: currentColor;
+    --yt-oldicon-hide-svg: 0;
+  }
+
+  ytd-mini-guide-entry-renderer a#endpoint[href*="/feed/subscriptions"] {
+    --yt-oldicon-mask: var(--diogo-sidebar-subscriptions);
+    --yt-oldicon-bg: currentColor;
+    --yt-oldicon-hide-svg: 0;
+  }
+
+  ytd-mini-guide-entry-renderer a#endpoint[href*="/feed/subscriptions"][aria-selected="true"],
+  ytd-mini-guide-entry-renderer a#endpoint[href*="/feed/subscriptions"][aria-current="page"] {
+    --yt-oldicon-mask: var(--diogo-sidebar-subscriptions-fill);
+  }
+
+  ytd-mini-guide-entry-renderer a#endpoint[href*="/feed/you"] {
+    --yt-oldicon-mask: var(--diogo-mini-you-outline);
+    --yt-oldicon-bg: currentColor;
+    --yt-oldicon-hide-svg: 0;
+  }
+
+  ytd-mini-guide-entry-renderer a#endpoint[href*="/feed/you"][aria-selected="true"],
+  ytd-mini-guide-entry-renderer a#endpoint[href*="/feed/you"][aria-current="page"] {
+    --yt-oldicon-mask: var(--diogo-mini-you-fill);
+  }
+
+  #guide-renderer ytd-guide-collapsible-entry-renderer #expander-item a#endpoint:is([title*="Mostrar"], [title*="Show"]),
+  #guide-renderer ytd-guide-collapsible-section-entry-renderer #expander-item a#endpoint:is([title*="Mostrar"], [title*="Show"]),
+  ytd-button-renderer.expand-collapse-button button[aria-label="Show more"] :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon),
+  ytd-button-renderer.expand-collapse-button button[aria-label="Mostrar más"] :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon) {
+    --yt-oldicon-mask: var(--diogo-sidebar-chevron-down) !important;
+    --yt-oldicon-bg: currentColor !important;
+    --yt-oldicon-hide-svg: 0 !important;
+  }
+
+  #guide-renderer ytd-guide-collapsible-entry-renderer #collapser-item a#endpoint:is([title*="Mostrar"], [title*="Show"]),
+  #guide-renderer ytd-guide-collapsible-section-entry-renderer #collapser-item a#endpoint:is([title*="Mostrar"], [title*="Show"]),
+  ytd-button-renderer.expand-collapse-button button[aria-label="Show less"] :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon),
+  ytd-button-renderer.expand-collapse-button button[aria-label="Mostrar menos"] :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon) {
+    --yt-oldicon-mask: var(--diogo-sidebar-chevron-up) !important;
+    --yt-oldicon-bg: currentColor !important;
+    --yt-oldicon-hide-svg: 0 !important;
+  }
+
+  #guide-renderer a#endpoint:is([title="Historial de denuncias"], [title="Report history"], [aria-label="Historial de denuncias"], [aria-label="Report history"]) {
+    --yt-oldicon-mask: var(--diogo-sidebar-report-history);
+    --yt-oldicon-bg: currentColor;
+    --yt-oldicon-hide-svg: 0;
+  }
+
+  #guide-renderer ytd-guide-entry-renderer[active] a#endpoint:is([title="Historial de denuncias"], [title="Report history"], [aria-label="Historial de denuncias"], [aria-label="Report history"]),
+  #guide-renderer a#endpoint:is([title="Historial de denuncias"], [title="Report history"], [aria-label="Historial de denuncias"], [aria-label="Report history"])[aria-current="page"] {
+    --yt-oldicon-mask: var(--diogo-sidebar-report-history-fill);
+  }
+
+  ytd-video-preview,
+  #video-preview,
+  ytd-thumbnail-overlay-toggle-button-renderer {
+    display: none !important;
+  }
+
+  ytd-rich-item-renderer yt-avatar-shape,
+  ytd-rich-item-renderer yt-avatar-shape img,
+  ytd-rich-item-renderer #avatar,
+  ytd-rich-item-renderer #avatar img,
+  ytd-rich-item-renderer yt-img-shadow,
+  ytd-rich-item-renderer yt-img-shadow img {
+    border-radius: /*[[avatarRadius]]*/ !important;
+  }
+
+  #chips-wrapper,
+  ytd-feed-filter-chip-bar-renderer,
+  ytd-feed-filter-chip-bar-renderer #background,
+  #chips-wrapper #background {
+    background: #1a1a1a !important;
+    background-color: #1a1a1a !important;
+    backdrop-filter: none !important;
+  }
+
+  html:not([dark]) #chips-wrapper,
+  html:not([dark]) ytd-feed-filter-chip-bar-renderer,
+  html:not([dark]) ytd-feed-filter-chip-bar-renderer #background,
+  html:not([dark]) #chips-wrapper #background {
+    background: #fff !important;
+  }
+
+  ytd-browse[page-subtype="home"] ytd-rich-item-renderer :is(yt-touch-feedback-shape, yt-interaction, #interaction, yt-thumbnail-hover-overlay-view-model, yt-thumbnail-hover-overlay-toggle-actions-view-model, #hover-overlays, #mouseover-overlay) {
+    display: none !important;
+  }
+
+  ytd-browse[page-subtype="home"] :is(ytd-rich-item-renderer, ytd-post-renderer, yt-lockup-view-model):hover,
+  ytd-browse[page-subtype="home"] :is(ytd-rich-item-renderer, ytd-post-renderer) :is(#dismissible, yt-lockup-view-model, yt-lockup-view-model > div):hover {
+    background-color: transparent !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+
+  ytd-browse[page-subtype="home"] ytd-rich-item-renderer :is(yt-lockup-view-model, yt-lockup-view-model > div)::before,
+  ytd-browse[page-subtype="home"] ytd-rich-item-renderer :is(yt-lockup-view-model, yt-lockup-view-model > div)::after {
+    display: none !important;
+  }
+
+  ytd-browse[page-subtype="home"] ytd-rich-grid-renderer > #contents {
+    display: grid !important;
+    grid-template-columns: repeat(/*[[perRow]]*/, minmax(0, 1fr));
+    grid-auto-flow: row dense;
+    gap: 32px 16px;
+    padding: 0 16px;
+    box-sizing: border-box;
+    width: 100% !important;
+  }
+
+  ytd-browse[page-subtype="home"] ytd-rich-grid-renderer > #contents > * {
+    grid-column: 1 / -1;
+  }
+
+  ytd-browse[page-subtype="home"] ytd-rich-grid-renderer ytd-rich-grid-row,
+  ytd-browse[page-subtype="home"] ytd-rich-grid-renderer ytd-rich-grid-row > #contents {
+    display: contents !important;
+  }
+
+  ytd-browse[page-subtype="home"] ytd-rich-grid-renderer > #contents > ytd-rich-item-renderer,
+  ytd-browse[page-subtype="home"] ytd-rich-grid-renderer ytd-rich-grid-row > #contents > ytd-rich-item-renderer {
+    grid-column: auto;
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+  }
+
+  ytd-browse[page-subtype="home"] ytd-rich-grid-renderer ytd-rich-item-renderer[hidden],
+  ytd-browse[page-subtype="home"] ytd-rich-grid-renderer ytd-rich-item-renderer:has(ytd-ad-slot-renderer) {
+    display: none !important;
+  }
+
+  ytd-notification-renderer .thumbnail-container,
+  ytd-notification-renderer .thumbnail-container yt-img-shadow,
+  ytd-notification-renderer .thumbnail-container img {
+    border-radius: 0 !important;
+  }
+
+  ytd-rich-item-renderer ytd-menu-renderer #button :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) > div,
+  ytd-compact-video-renderer ytd-menu-renderer #button :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) > div,
+  ytd-video-renderer ytd-menu-renderer #button :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) > div,
+  ytd-grid-video-renderer ytd-menu-renderer #button :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) > div,
+  ytd-playlist-panel-video-renderer ytd-menu-renderer #button :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) > div,
+  ytd-rich-grid-media ytd-menu-renderer #button :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) > div {
+    background-color: currentColor !important;
+    -webkit-mask-image: var(--diogo_yt_dots_v) !important;
+    -webkit-mask-repeat: no-repeat !important;
+    -webkit-mask-position: center !important;
+    -webkit-mask-size: contain !important;
+    mask-image: var(--diogo_yt_dots_v) !important;
+    mask-repeat: no-repeat !important;
+    mask-position: center !important;
+    mask-size: contain !important;
+  }
+
+  ytd-rich-item-renderer ytd-menu-renderer #button :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) svg,
+  ytd-compact-video-renderer ytd-menu-renderer #button :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) svg,
+  ytd-video-renderer ytd-menu-renderer #button :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) svg,
+  ytd-grid-video-renderer ytd-menu-renderer #button :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) svg,
+  ytd-playlist-panel-video-renderer ytd-menu-renderer #button :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) svg,
+  ytd-rich-grid-media ytd-menu-renderer #button :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) svg {
+    opacity: 0 !important;
+  }
+
+  ytd-rich-item-renderer ytd-menu-renderer #button yt-icon,
+  ytd-compact-video-renderer ytd-menu-renderer #button yt-icon,
+  ytd-video-renderer ytd-menu-renderer #button yt-icon,
+  ytd-grid-video-renderer ytd-menu-renderer #button yt-icon,
+  ytd-playlist-panel-video-renderer ytd-menu-renderer #button yt-icon,
+  ytd-rich-grid-media ytd-menu-renderer #button yt-icon {
+    width: 24px !important;
+    height: 24px !important;
+    display: block !important;
+    background-color: currentColor !important;
+    -webkit-mask-image: var(--diogo_yt_dots_v) !important;
+    -webkit-mask-repeat: no-repeat !important;
+    -webkit-mask-position: center !important;
+    -webkit-mask-size: contain !important;
+    mask-image: var(--diogo_yt_dots_v) !important;
+    mask-repeat: no-repeat !important;
+    mask-position: center !important;
+    mask-size: contain !important;
+  }
+
+  ytd-rich-item-renderer ytd-menu-renderer #button yt-icon svg,
+  ytd-compact-video-renderer ytd-menu-renderer #button yt-icon svg,
+  ytd-video-renderer ytd-menu-renderer #button yt-icon svg,
+  ytd-grid-video-renderer ytd-menu-renderer #button yt-icon svg,
+  ytd-playlist-panel-video-renderer ytd-menu-renderer #button yt-icon svg,
+  ytd-rich-grid-media ytd-menu-renderer #button yt-icon svg {
+    opacity: 0 !important;
+  }
+
+  yt-lockup-view-model .yt-lockup-metadata-view-model__menu-button button[aria-label="Más acciones"] :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon),
+  yt-lockup-view-model .yt-lockup-metadata-view-model__menu-button button[aria-label="More actions"] :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon),
+  .shortsLockupViewModelHostOutsideMetadataMenu button[aria-label="Más acciones"] :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon),
+  .shortsLockupViewModelHostOutsideMetadataMenu button[aria-label="More actions"] :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon) {
+    position: relative !important;
+    width: 24px !important;
+    height: 24px !important;
+    min-width: 24px !important;
+    min-height: 24px !important;
+  }
+
+  yt-lockup-view-model .yt-lockup-metadata-view-model__menu-button button[aria-label="Más acciones"] :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon) > *,
+  yt-lockup-view-model .yt-lockup-metadata-view-model__menu-button button[aria-label="More actions"] :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon) > *,
+  .shortsLockupViewModelHostOutsideMetadataMenu button[aria-label="Más acciones"] :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon) > *,
+  .shortsLockupViewModelHostOutsideMetadataMenu button[aria-label="More actions"] :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon) > * {
+    display: none !important;
+  }
+
+  yt-lockup-view-model .yt-lockup-metadata-view-model__menu-button button[aria-label="Más acciones"] :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon)::before,
+  yt-lockup-view-model .yt-lockup-metadata-view-model__menu-button button[aria-label="More actions"] :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon)::before,
+  .shortsLockupViewModelHostOutsideMetadataMenu button[aria-label="Más acciones"] :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon)::before,
+  .shortsLockupViewModelHostOutsideMetadataMenu button[aria-label="More actions"] :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon)::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    background: currentColor !important;
+    -webkit-mask: var(--diogo-yt-kebab-old) no-repeat center / 24px 24px !important;
+    mask: var(--diogo-yt-kebab-old) no-repeat center / 24px 24px !important;
+  }
+
+  yt-lockup-view-model button[aria-label="Más acciones"] .ytSpecButtonShapeNextIcon :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) > div,
+  yt-lockup-view-model button[aria-label="More actions"] .ytSpecButtonShapeNextIcon :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) > div,
+  yt-lockup-view-model button[aria-label="Más acciones"] :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon) :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) > div,
+  yt-lockup-view-model button[aria-label="More actions"] :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon) :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) > div,
+  yt-lockup-view-model button[aria-label="Más acciones"] :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) > div,
+  yt-lockup-view-model button[aria-label="More actions"] :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) > div,
+  .shortsLockupViewModelHostOutsideMetadataMenu button[aria-label="Más acciones"] .ytSpecButtonShapeNextIcon :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) > div,
+  .shortsLockupViewModelHostOutsideMetadataMenu button[aria-label="More actions"] .ytSpecButtonShapeNextIcon :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) > div,
+  .shortsLockupViewModelHostOutsideMetadataMenu button[aria-label="Más acciones"] :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon) :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) > div,
+  .shortsLockupViewModelHostOutsideMetadataMenu button[aria-label="More actions"] :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon) :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) > div,
+  .shortsLockupViewModelHostOutsideMetadataMenu button[aria-label="Más acciones"] :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) > div,
+  .shortsLockupViewModelHostOutsideMetadataMenu button[aria-label="More actions"] :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) > div {
+    background-color: currentColor !important;
+    -webkit-mask: var(--diogo_yt_dots_v) no-repeat center / 24px 24px !important;
+    mask: var(--diogo_yt_dots_v) no-repeat center / 24px 24px !important;
+  }
+
+  yt-lockup-view-model button[aria-label="Más acciones"] :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) svg,
+  yt-lockup-view-model button[aria-label="More actions"] :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) svg,
+  .shortsLockupViewModelHostOutsideMetadataMenu button[aria-label="Más acciones"] :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) svg,
+  .shortsLockupViewModelHostOutsideMetadataMenu button[aria-label="More actions"] :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) svg {
+    opacity: 0 !important;
+  }
+
+  .ytp-chrome-bottom .ytp-play-button,
+  .ytp-chrome-bottom .ytp-prev-button,
+  .ytp-chrome-bottom .ytp-next-button,
+  .ytp-chrome-bottom .ytp-volume-area,
+  .ytp-chrome-bottom .ytp-mute-button,
+  .ytp-chrome-bottom .ytp-time-display,
+  .ytp-chrome-bottom .ytp-time-wrapper,
+  .ytp-chrome-bottom .ytp-time-contents,
+  .ytp-chrome-bottom .ytp-chapter-container,
+  .ytp-chrome-bottom .ytp-chapter-title,
+  .ytp-chrome-bottom .ytp-right-controls,
+  .ytp-chrome-bottom .ytp-right-controls-left,
+  .ytp-chrome-bottom .ytp-right-controls-right,
+  .ytp-chrome-bottom .ytp-right-controls .ytp-button {
+    background: transparent !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .ytp-progress-bar-container .ytp-chapter-hover-container {
+    margin-right: 0 !important;
+  }
+
+  .ytp-fullscreen-quick-actions,
+  .ytp-fullscreen yt-player-quick-action-buttons,
+  .ytp-fullscreen .ytp-overlay-bottom-right yt-player-quick-action-buttons {
+    display: none !important;
+  }
+
+  .ytp-spinner-circle,
+  tp-yt-paper-spinner .circle,
+  tp-yt-paper-spinner-lite .circle,
+  paper-spinner .circle,
+  .ytSpinnerHost [class*="ircle"]:not([class*="lipper"]),
+  .ytSpinnerViewModelHost [class*="ircle"]:not([class*="lipper"]),
+  [class*="ytSpinner"][class*="ircle"]:not([class*="lipper"]) {
+    border-radius: 50% !important;
+  }
+
+  yt-img-shadow,
+  yt-img-shadow img,
+  yt-avatar-shape,
+  .yt-spec-avatar-shape__image,
+  #avatar,
+  #avatar img {
+    border-radius: /*[[avatarRadius]]*/ !important;
+  }
+
+  ytd-watch-metadata #above-the-fold {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 16px;
+  }
+
+  ytd-watch-metadata #above-the-fold > *,
+  ytd-watch-metadata #bottom-row > * {
+    grid-column: 1 / -1;
+  }
+
+  ytd-watch-metadata #top-row,
+  ytd-watch-metadata #bottom-row,
+  ytd-watch-metadata #description,
+  ytd-watch-metadata #description-inner {
+    display: contents !important;
+  }
+
+  ytd-watch-metadata #title {
+    grid-row: 1;
+  }
+
+  ytd-watch-metadata #title h1 {
+    font-size: 18px !important;
+    font-weight: 400 !important;
+  }
+
+  ytd-watch-metadata #description-inner > * {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+
+  ytd-watch-metadata #description-inner > #info-container,
+  ytd-watch-metadata #description-inner > ytd-watch-info-text {
+    grid-area: 2 / 1;
+    font-weight: 400 !important;
+    color: var(--yt-spec-text-secondary) !important;
+  }
+
+  ytd-watch-metadata #top-row #actions {
+    grid-area: 2 / 2;
+    margin: 0 !important;
+    padding: 6px 0;
+  }
+
+  ytd-watch-metadata #top-row #owner {
+    grid-area: 3 / 1 / 4 / -1;
+    display: flex !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 16px 0 12px;
+    border-top: 1px solid var(--yt-spec-10-percent-layer);
+  }
+
+  ytd-watch-metadata #owner yt-img-shadow,
+  ytd-watch-metadata #owner yt-img-shadow img {
+    width: 48px !important;
+    height: 48px !important;
+  }
+
+  ytd-watch-metadata #owner #subscribe-button {
+    margin-left: auto !important;
+  }
+
+  ytd-watch-metadata #description-inline-expander {
+    grid-row: 4;
+    padding: 0 0 16px 64px !important;
+  }
+
+  ytd-watch-metadata #description {
+    background: none !important;
+  }
+
+  ytd-watch-metadata #actions button {
+    background: transparent !important;
+    text-transform: uppercase !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.5px;
+  }
+
+  ytd-watch-metadata #actions segmented-like-dislike-button-view-model button::after {
+    display: none !important;
+  }
+
+  ytd-watch-metadata #actions dislike-button-view-model button {
+    width: auto !important;
+    padding: 0 12px !important;
+  }
+
+  ytd-watch-metadata #actions dislike-button-view-model button::after {
+    content: "Dislike";
+    display: block !important;
+    position: static !important;
+    width: auto !important;
+    background: none !important;
+    margin-left: 6px;
+  }
+
+  ytd-watch-metadata #subscribe-button button {
+    border-radius: 2px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px;
+  }
+
+  ytd-watch-metadata #subscribe-button button[aria-label^="Subscribe"] {
+    background: #cc0000 !important;
+    color: #fff !important;
+  }
+
+  ytd-watch-metadata #actions button,
+  ytd-watch-metadata #actions a,
+  ytd-watch-metadata #actions yt-button-view-model,
+  ytd-watch-metadata #actions button-view-model,
+  ytd-watch-metadata #actions like-button-view-model,
+  ytd-watch-metadata #actions dislike-button-view-model,
+  ytd-watch-metadata #actions segmented-like-dislike-button-view-model,
+  ytd-watch-metadata #actions segmented-like-dislike-button-view-model > * {
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  ytd-watch-metadata #subscribe-button button {
+    background-image: none !important;
+    box-shadow: none !important;
+    border: none !important;
+    text-shadow: none !important;
+  }
+
+  ytd-watch-metadata #actions button::before,
+  ytd-watch-metadata #subscribe-button button::before,
+  ytd-watch-metadata #actions yt-touch-feedback-shape,
+  ytd-watch-metadata #subscribe-button yt-touch-feedback-shape {
+    display: none !important;
+  }
+
+  ytd-watch-metadata #actions segmented-like-dislike-button-view-model > div {
+    display: flex !important;
+    gap: 8px;
+  }
+
+  ytd-watch-metadata #actions button[aria-label^="Share"],
+  ytd-watch-metadata #actions button[aria-label^="Save"] {
+    width: auto !important;
+    padding: 0 12px !important;
+  }
+
+  ytd-watch-metadata #actions button[aria-label^="Share"] [class*="button-text-content"],
+  ytd-watch-metadata #actions button[aria-label^="Share"] [class*="TextContent"],
+  ytd-watch-metadata #actions button[aria-label^="Save"] [class*="button-text-content"],
+  ytd-watch-metadata #actions button[aria-label^="Save"] [class*="TextContent"] {
+    display: none !important;
+  }
+
+  ytd-watch-metadata #actions button[aria-label^="Share"]::after {
+    content: "Share";
+    margin-left: 6px;
+  }
+
+  ytd-watch-metadata #actions button[aria-label^="Save"]::after {
+    content: "Save";
+    margin-left: 6px;
+  }
+
+  ytd-watch-metadata #actions yt-button-view-model:has(button[aria-label^="Ask"]),
+  ytd-watch-metadata #actions button-view-model:has(button[aria-label^="Ask"]),
+  ytd-watch-metadata #actions button[aria-label^="Ask"] {
+    display: none !important;
+  }
+
+  ytd-watch-metadata #actions *:not([class*="Icon"]):not([class*="icon"]):not(:is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) > div),
+  ytd-watch-metadata #owner #subscribe-button *:not([class*="Icon"]):not([class*="icon"]):not(:is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) > div) {
+    background-color: transparent !important;
+  }
+
+  ytd-watch-metadata #actions *,
+  ytd-watch-metadata #actions *::before,
+  ytd-watch-metadata #actions *::after,
+  ytd-watch-metadata #owner #subscribe-button *,
+  ytd-watch-metadata #owner #subscribe-button *::before,
+  ytd-watch-metadata #owner #subscribe-button *::after {
+    background-image: none !important;
+    box-shadow: none !important;
+    border-image: none !important;
+    border-color: transparent !important;
+    text-shadow: none !important;
+  }
+
+  ytd-watch-metadata #owner #subscribe-button button[aria-label^="Subscribe"] {
+    background: #cc0000 !important;
+    color: #fff !important;
+  }
+
+  ytd-watch-metadata #owner #subscribe-button button:not([aria-label^="Subscribe"]) {
+    background: #393939 !important;
+  }
+
+  ytd-watch-metadata #actions like-button-view-model {
+    margin-right: 20px !important;
+  }
+
+  ytd-watch-metadata #above-the-fold #owner {
+    width: 100% !important;
+    box-sizing: border-box !important;
+    justify-self: stretch !important;
+  }
+
+  ytd-watch-metadata #owner ytd-video-owner-renderer {
+    flex: 0 1 auto !important;
+  }
+
+  ytd-watch-metadata #owner > #subscribe-button {
+    margin-left: auto !important;
+  }
+
+  ytd-watch-metadata ytd-download-button-renderer,
+  ytd-watch-metadata #actions yt-button-view-model:has(button[aria-label^="Download"]),
+  ytd-watch-metadata #actions button[aria-label^="Download"] {
+    display: none !important;
+  }
+
+  ytd-watch-metadata #description-inline-expander {
+    padding-left: 24px !important;
+  }
+
+  ytd-watch-metadata #owner > #subscribe-button {
+    margin-right: 8px !important;
+  }
+
+  ytd-watch-metadata #description-inline-expander #expand {
+    position: static !important;
+    display: block;
+    width: fit-content;
+    margin: 8px 0 0 !important;
+    padding: 0 !important;
+    font-size: 0 !important;
+    text-align: left !important;
+  }
+
+  ytd-watch-metadata #description-inline-expander #expand[hidden] {
+    display: none !important;
+  }
+
+  ytd-watch-metadata #description-inline-expander #expand * {
+    font-size: 0 !important;
+  }
+
+  ytd-watch-metadata #description-inline-expander #expand::before {
+    content: none !important;
+  }
+
+  ytd-watch-metadata #description-inline-expander #expand::after {
+    content: "SHOW MORE";
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--yt-spec-text-secondary);
+  }
+
+  ytd-watch-metadata #above-the-fold #owner {
+    padding-left: 0 !important;
+    border-top: 1px solid rgba(128, 128, 128, 0.35) !important;
+  }
+
+  ytd-watch-metadata #description-inline-expander {
+    width: 100% !important;
+    box-sizing: border-box !important;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.35) !important;
+  }
+
+  ytd-watch-metadata #title h1,
+  ytd-watch-metadata #title h1 yt-formatted-string {
+    font-size: 22px !important;
+    line-height: 30px !important;
+  }
+
+  ytd-watch-metadata #description-inline-expander #ellipsis,
+  ytd-watch-metadata #description-inline-expander #expand-sizer {
+    display: none !important;
+  }
+
+  ytd-watch-metadata ytd-watch-info-text:has(tp-yt-paper-tooltip #tooltip:not(:empty)) #info {
+    display: none !important;
+  }
+
+  ytd-watch-metadata ytd-watch-info-text tp-yt-paper-tooltip:has(#tooltip:not(:empty)) {
+    position: static !important;
+    display: block !important;
+    width: auto !important;
+  }
+
+  ytd-watch-metadata ytd-watch-info-text tp-yt-paper-tooltip #tooltip:not(:empty) {
+    display: block !important;
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    background: none !important;
+    color: var(--yt-spec-text-secondary) !important;
+    font-size: 14px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+  }
+
+  ytd-watch-metadata #owner ytd-subscription-notification-toggle-button-renderer-next:not(#x) button {
+    display: inline-flex !important;
+    align-items: center;
+    background: transparent !important;
+    padding: 0 !important;
+    width: auto !important;
+  }
+
+  ytd-watch-metadata #owner ytd-subscription-notification-toggle-button-renderer-next:not(#x) button [class*="TextContent"],
+  ytd-watch-metadata #owner ytd-subscription-notification-toggle-button-renderer-next:not(#x) button [class*="button-text-content"] {
+    order: 1;
+    background-color: #2a2a2a !important;
+    color: #aaa !important;
+    text-transform: uppercase !important;
+    padding: 0 16px;
+    line-height: 36px;
+    border-radius: 2px !important;
+  }
+
+  ytd-watch-metadata #owner ytd-subscription-notification-toggle-button-renderer-next:not(#x) button [class*="ButtonShapeNextIcon"],
+  ytd-watch-metadata #owner ytd-subscription-notification-toggle-button-renderer-next:not(#x) button [class*="button-shape-next__icon"] {
+    order: 2;
+    margin: 0 0 0 12px !important;
+  }
+
+  ytd-watch-metadata #owner ytd-subscription-notification-toggle-button-renderer-next:not(#x) button [class*="SecondaryIcon"],
+  ytd-watch-metadata #owner ytd-subscription-notification-toggle-button-renderer-next:not(#x) button [class*="secondary-icon"] {
+    display: none !important;
+  }
+
+  ytd-watch-metadata #title h1,
+  ytd-watch-metadata #title h1 * {
+    font-family: Roboto, Arial, sans-serif !important;
+    font-weight: 400 !important;
+  }
+
+  ytd-watch-metadata #description-inner > #info-container,
+  ytd-watch-metadata #description-inner > ytd-watch-info-text,
+  ytd-watch-metadata ytd-watch-info-text {
+    justify-self: start !important;
+    justify-content: flex-start !important;
+    text-align: left !important;
+    margin: 0 !important;
+  }
+
+  ytd-watch-metadata ytd-watch-info-text tp-yt-paper-tooltip,
+  ytd-watch-metadata ytd-watch-info-text tp-yt-paper-tooltip #tooltip {
+    left: 0 !important;
+    margin: 0 !important;
+    text-align: left !important;
+  }
+
+  ytd-watch-metadata #owner #subscribe-button button:not([aria-label^="Subscribe"]):not(#x) {
+    display: inline-flex !important;
+    align-items: center;
+    width: auto !important;
+    height: 36px !important;
+    padding: 0 !important;
+    background: transparent !important;
+  }
+
+  ytd-watch-metadata #owner #subscribe-button button:not([aria-label^="Subscribe"]):not(#x)::before {
+    content: "SUBSCRIBED" !important;
+    display: block !important;
+    position: static !important;
+    padding: 0 16px;
+    line-height: 36px;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    color: #aaa;
+    background: #2a2a2a !important;
+    border-radius: 2px;
+  }
+
+  ytd-watch-metadata #owner #subscribe-button button:not([aria-label^="Subscribe"]):not(#x) [class*="TextContent"],
+  ytd-watch-metadata #owner #subscribe-button button:not([aria-label^="Subscribe"]):not(#x) [class*="button-text-content"],
+  ytd-watch-metadata #owner #subscribe-button button:not([aria-label^="Subscribe"]):not(#x) [class*="SecondaryIcon"],
+  ytd-watch-metadata #owner #subscribe-button button:not([aria-label^="Subscribe"]):not(#x) [class*="secondary-icon"] {
+    display: none !important;
+  }
+
+  ytd-watch-metadata #owner #subscribe-button button:not([aria-label^="Subscribe"]):not(#x)::before {
+    margin-right: 4px;
+  }
+
+  ytd-watch-metadata ytd-watch-info-text:has(tp-yt-paper-tooltip #tooltip:not(:empty)) > :not(tp-yt-paper-tooltip) {
+    display: none !important;
+  }
+
+  ytd-watch-metadata ytd-watch-info-text {
+    display: flex !important;
+    grid-column: 1 !important;
+    padding: 0 !important;
+    width: 100% !important;
+  }
+
+  ytd-watch-metadata ytd-watch-info-text tp-yt-paper-tooltip {
+    inset: auto !important;
+    transform: none !important;
+  }
+
+  html:not([dark]) ytd-watch-metadata #owner #subscribe-button button:not([aria-label^="Subscribe"]):not(#x)::before,
+  html:not([dark]) ytd-watch-metadata #owner ytd-subscription-notification-toggle-button-renderer-next:not(#x) button [class*="TextContent"],
+  html:not([dark]) ytd-watch-metadata #owner ytd-subscription-notification-toggle-button-renderer-next:not(#x) button [class*="button-text-content"] {
+    background-color: #ececec !important;
+    color: #606060 !important;
+  }
+
+  ytd-watch-metadata ytd-watch-info-text tp-yt-paper-tooltip,
+  ytd-watch-metadata ytd-watch-info-text tp-yt-paper-tooltip #tooltip:not(:empty) {
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+
+  ytd-watch-metadata ytd-watch-info-text {
+    min-width: 0 !important;
+    height: auto !important;
+  }
+
+  ytd-watch-metadata ytd-watch-info-text tp-yt-paper-tooltip {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  ytd-watch-metadata ytd-watch-info-text tp-yt-paper-tooltip #tooltip:not(:empty) {
+    width: 100% !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+
+  ytd-watch-metadata #above-the-fold:has(ytd-text-inline-expander[is-expanded]) ytd-watch-info-text tp-yt-paper-tooltip #tooltip {
+    white-space: normal !important;
+    overflow: visible !important;
+  }
+
+  ytd-watch-metadata #actions like-button-view-model button [class*="ButtonShapeNextIcon"],
+  ytd-watch-metadata #actions like-button-view-model button [class*="button-shape-next__icon"] {
+    position: relative !important;
+    width: 24px !important;
+    height: 24px !important;
+  }
+
+  ytd-watch-metadata #actions like-button-view-model button [class*="ButtonShapeNextIcon"] > *,
+  ytd-watch-metadata #actions like-button-view-model button [class*="button-shape-next__icon"] > * {
+    opacity: 0 !important;
+  }
+
+  ytd-watch-metadata #actions like-button-view-model button [class*="ButtonShapeNextIcon"]::before,
+  ytd-watch-metadata #actions like-button-view-model button [class*="button-shape-next__icon"]::before {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    inset: 0 !important;
+    background-color: currentColor !important;
+    -webkit-mask: url("https://fonts.gstatic.com/s/i/short-term/release/youtube_outline/svg/thumb_up_24px.svg") center / contain no-repeat !important;
+    mask: url("https://fonts.gstatic.com/s/i/short-term/release/youtube_outline/svg/thumb_up_24px.svg") center / contain no-repeat !important;
+  }
+
+  ytd-watch-metadata #actions dislike-button-view-model button [class*="ButtonShapeNextIcon"],
+  ytd-watch-metadata #actions dislike-button-view-model button [class*="button-shape-next__icon"] {
+    position: relative !important;
+    width: 24px !important;
+    height: 24px !important;
+  }
+
+  ytd-watch-metadata #actions dislike-button-view-model button [class*="ButtonShapeNextIcon"] > *,
+  ytd-watch-metadata #actions dislike-button-view-model button [class*="button-shape-next__icon"] > * {
+    opacity: 0 !important;
+  }
+
+  ytd-watch-metadata #actions dislike-button-view-model button [class*="ButtonShapeNextIcon"]::before,
+  ytd-watch-metadata #actions dislike-button-view-model button [class*="button-shape-next__icon"]::before {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    inset: 0 !important;
+    background-color: currentColor !important;
+    -webkit-mask: url("https://fonts.gstatic.com/s/i/short-term/release/youtube_outline/svg/thumb_down_24px.svg") center / contain no-repeat !important;
+    mask: url("https://fonts.gstatic.com/s/i/short-term/release/youtube_outline/svg/thumb_down_24px.svg") center / contain no-repeat !important;
+  }
+
+  ytd-watch-metadata #actions like-button-view-model button[aria-pressed="true"] [class*="ButtonShapeNextIcon"],
+  ytd-watch-metadata #actions like-button-view-model button[aria-pressed="true"] [class*="button-shape-next__icon"] {
+    position: relative !important;
+    width: 24px !important;
+    height: 24px !important;
+  }
+
+  ytd-watch-metadata #actions like-button-view-model button[aria-pressed="true"] [class*="ButtonShapeNextIcon"] > *,
+  ytd-watch-metadata #actions like-button-view-model button[aria-pressed="true"] [class*="button-shape-next__icon"] > * {
+    opacity: 0 !important;
+  }
+
+  ytd-watch-metadata #actions like-button-view-model button[aria-pressed="true"] [class*="ButtonShapeNextIcon"]::before,
+  ytd-watch-metadata #actions like-button-view-model button[aria-pressed="true"] [class*="button-shape-next__icon"]::before {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    inset: 0 !important;
+    background-color: currentColor !important;
+    -webkit-mask: url("https://fonts.gstatic.com/s/i/short-term/release/youtube_fill/svg/thumb_up_24px.svg") center / contain no-repeat !important;
+    mask: url("https://fonts.gstatic.com/s/i/short-term/release/youtube_fill/svg/thumb_up_24px.svg") center / contain no-repeat !important;
+  }
+
+  ytd-watch-metadata #actions dislike-button-view-model button[aria-pressed="true"] [class*="ButtonShapeNextIcon"],
+  ytd-watch-metadata #actions dislike-button-view-model button[aria-pressed="true"] [class*="button-shape-next__icon"] {
+    position: relative !important;
+    width: 24px !important;
+    height: 24px !important;
+  }
+
+  ytd-watch-metadata #actions dislike-button-view-model button[aria-pressed="true"] [class*="ButtonShapeNextIcon"] > *,
+  ytd-watch-metadata #actions dislike-button-view-model button[aria-pressed="true"] [class*="button-shape-next__icon"] > * {
+    opacity: 0 !important;
+  }
+
+  ytd-watch-metadata #actions dislike-button-view-model button[aria-pressed="true"] [class*="ButtonShapeNextIcon"]::before,
+  ytd-watch-metadata #actions dislike-button-view-model button[aria-pressed="true"] [class*="button-shape-next__icon"]::before {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    inset: 0 !important;
+    background-color: currentColor !important;
+    -webkit-mask: url("https://fonts.gstatic.com/s/i/short-term/release/youtube_fill/svg/thumb_down_24px.svg") center / contain no-repeat !important;
+    mask: url("https://fonts.gstatic.com/s/i/short-term/release/youtube_fill/svg/thumb_down_24px.svg") center / contain no-repeat !important;
+  }
+
+  ytd-watch-metadata #actions button[aria-label^="Share"] [class*="ButtonShapeNextIcon"],
+  ytd-watch-metadata #actions button[aria-label^="Share"] [class*="button-shape-next__icon"] {
+    position: relative !important;
+    width: 24px !important;
+    height: 24px !important;
+  }
+
+  ytd-watch-metadata #actions button[aria-label^="Share"] [class*="ButtonShapeNextIcon"] > *,
+  ytd-watch-metadata #actions button[aria-label^="Share"] [class*="button-shape-next__icon"] > * {
+    opacity: 0 !important;
+  }
+
+  ytd-watch-metadata #actions button[aria-label^="Share"] [class*="ButtonShapeNextIcon"]::before,
+  ytd-watch-metadata #actions button[aria-label^="Share"] [class*="button-shape-next__icon"]::before {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    inset: 0 !important;
+    background-color: currentColor !important;
+    -webkit-mask: url("https://fonts.gstatic.com/s/i/short-term/release/youtube_outline/svg/share_24px.svg") center / contain no-repeat !important;
+    mask: url("https://fonts.gstatic.com/s/i/short-term/release/youtube_outline/svg/share_24px.svg") center / contain no-repeat !important;
+  }
+
+  ytd-watch-metadata #actions button[aria-label^="Save"] [class*="ButtonShapeNextIcon"],
+  ytd-watch-metadata #actions button[aria-label^="Save"] [class*="button-shape-next__icon"] {
+    position: relative !important;
+    width: 24px !important;
+    height: 24px !important;
+  }
+
+  ytd-watch-metadata #actions button[aria-label^="Save"] [class*="ButtonShapeNextIcon"] > *,
+  ytd-watch-metadata #actions button[aria-label^="Save"] [class*="button-shape-next__icon"] > * {
+    opacity: 0 !important;
+  }
+
+  ytd-watch-metadata #actions button[aria-label^="Save"] [class*="ButtonShapeNextIcon"]::before,
+  ytd-watch-metadata #actions button[aria-label^="Save"] [class*="button-shape-next__icon"]::before {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    inset: 0 !important;
+    background-color: currentColor !important;
+    -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M18 4v15.06L12 14.78 6 19.06V4h12m1-1H5v18l7-5 7 5V3z'/></svg>") center / contain no-repeat !important;
+    mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M18 4v15.06L12 14.78 6 19.06V4h12m1-1H5v18l7-5 7 5V3z'/></svg>") center / contain no-repeat !important;
+  }
+
+  ytd-watch-metadata #actions button[aria-label="More actions"] [class*="ButtonShapeNextIcon"],
+  ytd-watch-metadata #actions button[aria-label="More actions"] [class*="button-shape-next__icon"] {
+    position: relative !important;
+    width: 24px !important;
+    height: 24px !important;
+  }
+
+  ytd-watch-metadata #actions button[aria-label="More actions"] [class*="ButtonShapeNextIcon"] > *,
+  ytd-watch-metadata #actions button[aria-label="More actions"] [class*="button-shape-next__icon"] > * {
+    opacity: 0 !important;
+  }
+
+  ytd-watch-metadata #actions button[aria-label="More actions"] [class*="ButtonShapeNextIcon"]::before,
+  ytd-watch-metadata #actions button[aria-label="More actions"] [class*="button-shape-next__icon"]::before {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    inset: 0 !important;
+    background-color: currentColor !important;
+    -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='6' cy='12' r='1.5'/><circle cx='12' cy='12' r='1.5'/><circle cx='18' cy='12' r='1.5'/></svg>") center / contain no-repeat !important;
+    mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='6' cy='12' r='1.5'/><circle cx='12' cy='12' r='1.5'/><circle cx='18' cy='12' r='1.5'/></svg>") center / contain no-repeat !important;
+  }
+
+  ytd-subscription-notification-toggle-button-renderer-next .ytSpecButtonShapeNextSecondaryIcon {
+    --yt-oldicon-mask: var(--diogo-sidebar-chevron-down) !important;
+    --yt-oldicon-bg: currentColor !important;
+    --yt-oldicon-hide-svg: 0 !important;
+  }
+
+  :is(ytd-watch-flexy, ytd-shorts, ytd-engagement-panel-section-list-renderer[shorts-panel][target-id="engagement-panel-comments-section"]) ytd-comment-replies-renderer :is(#more-replies, #more-replies-sub-thread) :is(.ytSpecButtonShapeNextIcon, :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon)) {
+    --yt-shorts-reply-chevron: var(--diogo-sidebar-chevron-down);
+  }
+
+  :is(ytd-watch-flexy, ytd-shorts, ytd-engagement-panel-section-list-renderer[shorts-panel][target-id="engagement-panel-comments-section"]) ytd-comment-replies-renderer :is(#less-replies, #less-replies-sub-thread) :is(.ytSpecButtonShapeNextIcon, :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon)) {
+    --yt-shorts-reply-chevron: var(--diogo-sidebar-chevron-up);
+  }
+
+  :is(ytd-watch-flexy, ytd-shorts, ytd-engagement-panel-section-list-renderer[shorts-panel][target-id="engagement-panel-comments-section"]) ytd-comment-replies-renderer :is(#more-replies, #more-replies-sub-thread, #less-replies, #less-replies-sub-thread) :is(.ytSpecButtonShapeNextIcon, :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon)) {
+    position: relative !important;
+    width: 24px !important;
+    height: 24px !important;
+  }
+
+  :is(ytd-watch-flexy, ytd-shorts, ytd-engagement-panel-section-list-renderer[shorts-panel][target-id="engagement-panel-comments-section"]) ytd-comment-replies-renderer :is(#more-replies, #more-replies-sub-thread, #less-replies, #less-replies-sub-thread) :is(.ytSpecButtonShapeNextIcon, :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon)) > * {
+    opacity: 0 !important;
+  }
+
+  :is(ytd-watch-flexy, ytd-shorts, ytd-engagement-panel-section-list-renderer[shorts-panel][target-id="engagement-panel-comments-section"]) ytd-comment-replies-renderer :is(#more-replies, #more-replies-sub-thread, #less-replies, #less-replies-sub-thread) :is(.ytSpecButtonShapeNextIcon, :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon))::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    background-color: currentColor !important;
+    -webkit-mask: var(--yt-shorts-reply-chevron) no-repeat center / contain !important;
+    mask: var(--yt-shorts-reply-chevron) no-repeat center / contain !important;
+    pointer-events: none !important;
+  }
+
+  ytd-shorts reel-action-bar-view-model like-button-view-model {
+    --yt-shorts-replacement: var(--yt-old-thumb-up-fill);
+  }
+
+  ytd-shorts reel-action-bar-view-model dislike-button-view-model {
+    --yt-shorts-replacement: var(--yt-old-thumb-down-fill);
+  }
+
+  ytd-shorts reel-action-bar-view-model :is(like-button-view-model, dislike-button-view-model, button:has(svg path:is([d^="M1 6a4 4 0 014-4h14a4 4 0 014 4v10"], [d^="M10 3.158V7.51c-5.428.223"], [d^="M10.564 1.095a11 11 0 00-9.189"]))) :is(.ytSpecButtonShapeNextIcon, :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon)) {
+    position: relative !important;
+    display: inline-block !important;
+    width: 24px !important;
+    height: 24px !important;
+  }
+
+  ytd-shorts reel-action-bar-view-model :is(like-button-view-model, dislike-button-view-model, button:has(svg path:is([d^="M1 6a4 4 0 014-4h14a4 4 0 014 4v10"], [d^="M10 3.158V7.51c-5.428.223"], [d^="M10.564 1.095a11 11 0 00-9.189"]))) :is(.ytSpecButtonShapeNextIcon, :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon)) > * {
+    visibility: hidden !important;
+  }
+
+  ytd-shorts reel-action-bar-view-model :is(like-button-view-model, dislike-button-view-model, button:has(svg path:is([d^="M1 6a4 4 0 014-4h14a4 4 0 014 4v10"], [d^="M10 3.158V7.51c-5.428.223"], [d^="M10.564 1.095a11 11 0 00-9.189"]))) :is(.ytSpecButtonShapeNextIcon, :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon))::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    background: currentColor !important;
+    -webkit-mask: var(--yt-shorts-replacement) no-repeat center / contain !important;
+    mask: var(--yt-shorts-replacement) no-repeat center / contain !important;
+    pointer-events: none !important;
+  }
+
+  ytd-watch-flexy segmented-like-dislike-button-view-model like-button-view-model :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon),
+  ytd-watch-flexy segmented-like-dislike-button-view-model dislike-button-view-model :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon) {
+    position: relative !important;
+  }
+
+  ytd-watch-flexy segmented-like-dislike-button-view-model like-button-view-model :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon) > *,
+  ytd-watch-flexy segmented-like-dislike-button-view-model dislike-button-view-model :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon) > * {
+    opacity: 0 !important;
+  }
+
+  ytd-watch-flexy segmented-like-dislike-button-view-model like-button-view-model :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: currentColor;
+    -webkit-mask-image: var(--yt-old-thumb-up-outline);
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    -webkit-mask-size: contain;
+    mask-image: var(--yt-old-thumb-up-outline);
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+  }
+
+  ytd-watch-flexy segmented-like-dislike-button-view-model like-button-view-model button[aria-pressed="true"] :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon)::before {
+    -webkit-mask-image: var(--yt-old-thumb-up-fill);
+    mask-image: var(--yt-old-thumb-up-fill);
+  }
+
+  ytd-watch-flexy segmented-like-dislike-button-view-model dislike-button-view-model :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: currentColor;
+    -webkit-mask-image: var(--yt-old-thumb-down-outline);
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    -webkit-mask-size: contain;
+    mask-image: var(--yt-old-thumb-down-outline);
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+  }
+
+  ytd-watch-flexy segmented-like-dislike-button-view-model dislike-button-view-model button[aria-pressed="true"] :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon)::before {
+    -webkit-mask-image: var(--yt-old-thumb-down-fill);
+    mask-image: var(--yt-old-thumb-down-fill);
+  }
+
+  ytd-watch-flexy ytd-menu-renderer yt-button-view-model button[aria-label="Compartir"] :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon) {
+    position: relative !important;
+  }
+
+  ytd-watch-flexy ytd-menu-renderer yt-button-view-model button[aria-label="Compartir"] :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon) > * {
+    opacity: 0 !important;
+  }
+
+  ytd-watch-flexy ytd-menu-renderer yt-button-view-model button[aria-label="Compartir"] :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: currentColor;
+    -webkit-mask-image: var(--yt-old-share-outline);
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    -webkit-mask-size: contain;
+    mask-image: var(--yt-old-share-outline);
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+  }
+
+  ytd-reel-player-overlay-renderer reel-action-bar-view-model like-button-view-model :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon),
+  ytd-reel-player-overlay-renderer reel-action-bar-view-model dislike-button-view-model :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon) {
+    position: relative !important;
+    width: 24px !important;
+    height: 24px !important;
+    display: inline-block !important;
+  }
+
+  ytd-reel-player-overlay-renderer reel-action-bar-view-model like-button-view-model :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon) > *,
+  ytd-reel-player-overlay-renderer reel-action-bar-view-model dislike-button-view-model :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon) > * {
+    display: none !important;
+  }
+
+  ytd-reel-player-overlay-renderer reel-action-bar-view-model like-button-view-model :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: currentColor;
+    -webkit-mask-image: var(--yt-old-thumb-up-fill);
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    -webkit-mask-size: contain;
+    mask-image: var(--yt-old-thumb-up-fill);
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+  }
+
+  ytd-reel-player-overlay-renderer reel-action-bar-view-model dislike-button-view-model :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: currentColor;
+    -webkit-mask-image: var(--yt-old-thumb-down-fill);
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    -webkit-mask-size: contain;
+    mask-image: var(--yt-old-thumb-down-fill);
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+  }
+
+  ytd-reel-player-overlay-renderer like-button-view-model button {
+    --yt-oldicon-mask: var(--yt-old-thumb-up-fill);
+    --yt-oldicon-bg: currentColor;
+    --yt-oldicon-hide-svg: 0;
+  }
+
+  ytd-reel-player-overlay-renderer dislike-button-view-model button {
+    --yt-oldicon-mask: var(--yt-old-thumb-down-fill);
+    --yt-oldicon-bg: currentColor;
+    --yt-oldicon-hide-svg: 0;
+  }
+
+  ytd-comment-engagement-bar #like-button button[aria-pressed="false"],
+  ytd-comment-engagement-bar #like-button button:not([aria-pressed]) {
+    --yt-oldicon-mask: var(--yt-old-thumb-up-outline);
+    --yt-oldicon-bg: currentColor;
+    --yt-oldicon-hide-svg: 0;
+  }
+
+  ytd-comment-engagement-bar #like-button button[aria-pressed="true"] {
+    --yt-oldicon-mask: var(--yt-old-thumb-up-fill);
+    --yt-oldicon-bg: currentColor;
+    --yt-oldicon-hide-svg: 0;
+  }
+
+  ytd-comment-engagement-bar #dislike-button button[aria-pressed="false"],
+  ytd-comment-engagement-bar #dislike-button button:not([aria-pressed]) {
+    --yt-oldicon-mask: var(--yt-old-thumb-down-outline);
+    --yt-oldicon-bg: currentColor;
+    --yt-oldicon-hide-svg: 0;
+  }
+
+  ytd-comment-engagement-bar #dislike-button button[aria-pressed="true"] {
+    --yt-oldicon-mask: var(--yt-old-thumb-down-fill);
+    --yt-oldicon-bg: currentColor;
+    --yt-oldicon-hide-svg: 0;
+  }
+
+  ytd-watch-metadata ytd-menu-renderer button[aria-label^="Guardar"] :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) > div,
+  ytd-watch-metadata ytd-menu-renderer button[aria-label^="Save"] :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) > div {
+    background-color: currentColor !important;
+    -webkit-mask-image: var(--diogo_yt_save_old) !important;
+    -webkit-mask-repeat: no-repeat !important;
+    -webkit-mask-position: center !important;
+    -webkit-mask-size: contain !important;
+    mask-image: var(--diogo_yt_save_old) !important;
+    mask-repeat: no-repeat !important;
+    mask-position: center !important;
+    mask-size: contain !important;
+  }
+
+  ytd-watch-metadata ytd-menu-renderer button[aria-label^="Guardar"] :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) svg,
+  ytd-watch-metadata ytd-menu-renderer button[aria-label^="Save"] :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) svg {
+    opacity: 0 !important;
+  }
+
+  ytd-watch-metadata ytd-menu-renderer button[aria-label="Más acciones"] :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) > div,
+  ytd-watch-metadata ytd-menu-renderer button[aria-label="More actions"] :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) > div {
+    background-color: currentColor !important;
+    -webkit-mask-image: var(--diogo_yt_dots_h) !important;
+    -webkit-mask-repeat: no-repeat !important;
+    -webkit-mask-position: center !important;
+    -webkit-mask-size: contain !important;
+    mask-image: var(--diogo_yt_dots_h) !important;
+    mask-repeat: no-repeat !important;
+    mask-position: center !important;
+    mask-size: contain !important;
+  }
+
+  ytd-watch-metadata ytd-menu-renderer button[aria-label="Más acciones"] :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) svg,
+  ytd-watch-metadata ytd-menu-renderer button[aria-label="More actions"] :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) svg {
+    opacity: 0 !important;
+  }
+
+  ytd-watch-metadata ytd-menu-renderer button[aria-label*="Gracias" i],
+  ytd-watch-metadata ytd-menu-renderer button[aria-label*="Thanks" i] {
+    --yt-oldicon-mask: var(--yt-old-thanks);
+    --yt-oldicon-bg: currentColor;
+    --yt-oldicon-hide-svg: 0;
+  }
+
+  ytd-watch-flexy button[aria-label="Recortar"] :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon) :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) > div,
+  ytd-watch-flexy button[aria-label="Clip"] :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon) :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) > div {
+    background-color: currentColor !important;
+    -webkit-mask: var(--diogo-popup-cut) no-repeat center / 24px 24px !important;
+    mask: var(--diogo-popup-cut) no-repeat center / 24px 24px !important;
+  }
+
+  ytd-watch-flexy button[aria-label="Recortar"] :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon) svg,
+  ytd-watch-flexy button[aria-label="Clip"] :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon) svg {
+    opacity: 0 !important;
+  }
+
+  ytd-subscription-notification-toggle-button-renderer-next button:has(:is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon) svg path[d^="M19.395 1.196a1 1 0 00-.199 1.4"]) :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon) :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) > div {
+    background-color: currentColor !important;
+    -webkit-mask: var(--diogo-bell-all) no-repeat center / 24px !important;
+  }
+
+  ytd-subscription-notification-toggle-button-renderer-next button:has(:is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon) svg path[d^="M19.395 1.196a1 1 0 00-.199 1.4"]) :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon) :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) svg {
+    opacity: 0 !important;
+  }
+
+  ytd-subscription-notification-toggle-button-renderer-next button:has(:is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon) svg path[d^="M12 1a7 7 0 00-6.213 3.774"]) :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon) :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) > div {
+    background-color: currentColor !important;
+    -webkit-mask: var(--diogo-bell-none) no-repeat center / 24px 24px !important;
+    mask: var(--diogo-bell-none) no-repeat center / 24px 24px !important;
+  }
+
+  ytd-subscription-notification-toggle-button-renderer-next button:has(:is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon) svg path[d^="M12 1a7 7 0 00-6.213 3.774"]) :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon) :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) svg {
+    opacity: 0 !important;
+  }
+
+  ytd-subscription-notification-toggle-button-renderer-next button[aria-label*="personaliz" i] :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon) {
+    position: relative !important;
+  }
+
+  ytd-subscription-notification-toggle-button-renderer-next button[aria-label*="personaliz" i] :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon) yt-icon,
+  ytd-subscription-notification-toggle-button-renderer-next button[aria-label*="personaliz" i] :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon) yt-animated-icon,
+  ytd-subscription-notification-toggle-button-renderer-next button[aria-label*="personaliz" i] :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon) ytd-lottie-player {
+    opacity: 0 !important;
+  }
+
+  ytd-subscription-notification-toggle-button-renderer-next button[aria-label*="personaliz" i] :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon)::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    background-color: currentColor !important;
+    -webkit-mask: var(--diogo-bell-personalized) no-repeat center / 24px 24px !important;
+    mask: var(--diogo-bell-personalized) no-repeat center / 24px 24px !important;
+    pointer-events: none !important;
+  }
+
+  ytd-watch-flexy ytd-menu-renderer yt-button-view-model button:has(:is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon) svg path[d^="M10 3.158V7.51c-5.428.223"]) :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon) {
+    position: relative !important;
+  }
+
+  ytd-watch-flexy ytd-menu-renderer yt-button-view-model button:has(:is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon) svg path[d^="M10 3.158V7.51c-5.428.223"]) :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon) > * {
+    opacity: 0 !important;
+  }
+
+  ytd-watch-flexy ytd-menu-renderer yt-button-view-model button:has(:is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon) svg path[d^="M10 3.158V7.51c-5.428.223"]) :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: currentColor;
+    -webkit-mask-image: var(--yt-old-share-outline);
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    -webkit-mask-size: contain;
+    mask-image: var(--yt-old-share-outline);
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+  }
+
+  ytd-watch-flexy segmented-like-dislike-button-view-model like-button-view-model :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon),
+  ytd-watch-flexy segmented-like-dislike-button-view-model like-button-view-model .ytSpecButtonShapeNextIcon,
+  ytd-watch-flexy like-button-view-model button :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon),
+  ytd-watch-flexy like-button-view-model button .ytSpecButtonShapeNextIcon {
+    position: relative !important;
+  }
+
+  ytd-watch-flexy segmented-like-dislike-button-view-model like-button-view-model :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon) > *,
+  ytd-watch-flexy segmented-like-dislike-button-view-model like-button-view-model .ytSpecButtonShapeNextIcon > *,
+  ytd-watch-flexy like-button-view-model button :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon) > *,
+  ytd-watch-flexy like-button-view-model button .ytSpecButtonShapeNextIcon > * {
+    opacity: 0 !important;
+  }
+
+  ytd-watch-flexy segmented-like-dislike-button-view-model like-button-view-model :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon)::before,
+  ytd-watch-flexy segmented-like-dislike-button-view-model like-button-view-model .ytSpecButtonShapeNextIcon::before,
+  ytd-watch-flexy like-button-view-model button :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon)::before,
+  ytd-watch-flexy like-button-view-model button .ytSpecButtonShapeNextIcon::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    display: block !important;
+    background-color: currentColor !important;
+    -webkit-mask: var(--yt-old-thumb-up-outline) no-repeat center / contain !important;
+    mask: var(--yt-old-thumb-up-outline) no-repeat center / contain !important;
+  }
+
+  ytd-watch-flexy segmented-like-dislike-button-view-model like-button-view-model button[aria-pressed="true"] :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon)::before,
+  ytd-watch-flexy segmented-like-dislike-button-view-model like-button-view-model button[aria-pressed="true"] .ytSpecButtonShapeNextIcon::before,
+  ytd-watch-flexy like-button-view-model button[aria-pressed="true"] :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon)::before,
+  ytd-watch-flexy like-button-view-model button[aria-pressed="true"] .ytSpecButtonShapeNextIcon::before {
+    -webkit-mask-image: var(--yt-old-thumb-up-fill) !important;
+    mask-image: var(--yt-old-thumb-up-fill) !important;
+  }
+
+  ytd-watch-flexy segmented-like-dislike-button-view-model dislike-button-view-model :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon),
+  ytd-watch-flexy segmented-like-dislike-button-view-model dislike-button-view-model .ytSpecButtonShapeNextIcon,
+  ytd-watch-flexy dislike-button-view-model button :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon),
+  ytd-watch-flexy dislike-button-view-model button .ytSpecButtonShapeNextIcon {
+    position: relative !important;
+  }
+
+  ytd-watch-flexy segmented-like-dislike-button-view-model dislike-button-view-model :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon) > *,
+  ytd-watch-flexy segmented-like-dislike-button-view-model dislike-button-view-model .ytSpecButtonShapeNextIcon > *,
+  ytd-watch-flexy dislike-button-view-model button :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon) > *,
+  ytd-watch-flexy dislike-button-view-model button .ytSpecButtonShapeNextIcon > * {
+    opacity: 0 !important;
+  }
+
+  ytd-watch-flexy segmented-like-dislike-button-view-model dislike-button-view-model :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon)::before,
+  ytd-watch-flexy segmented-like-dislike-button-view-model dislike-button-view-model .ytSpecButtonShapeNextIcon::before,
+  ytd-watch-flexy dislike-button-view-model button :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon)::before,
+  ytd-watch-flexy dislike-button-view-model button .ytSpecButtonShapeNextIcon::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    display: block !important;
+    background-color: currentColor !important;
+    -webkit-mask: var(--yt-old-thumb-down-outline) no-repeat center / contain !important;
+    mask: var(--yt-old-thumb-down-outline) no-repeat center / contain !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  ytd-watch-flexy segmented-like-dislike-button-view-model dislike-button-view-model button[aria-pressed="true"] :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon)::before,
+  ytd-watch-flexy segmented-like-dislike-button-view-model dislike-button-view-model button[aria-pressed="true"] .ytSpecButtonShapeNextIcon::before,
+  ytd-watch-flexy dislike-button-view-model button[aria-pressed="true"] :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon)::before,
+  ytd-watch-flexy dislike-button-view-model button[aria-pressed="true"] .ytSpecButtonShapeNextIcon::before {
+    -webkit-mask-image: var(--yt-old-thumb-down-fill) !important;
+    mask-image: var(--yt-old-thumb-down-fill) !important;
+  }
+
+  ytd-watch-flexy yt-button-view-model button:has(svg path[d^="M10 3.158V7.51c-5.428.223"]) .ytSpecButtonShapeNextIcon,
+  ytd-watch-flexy yt-button-view-model button:has(svg path[d^="M10 3.158V7.51c-5.428.223"]) :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon) {
+    position: relative !important;
+  }
+
+  ytd-watch-flexy yt-button-view-model button:has(svg path[d^="M10 3.158V7.51c-5.428.223"]) .ytSpecButtonShapeNextIcon > *,
+  ytd-watch-flexy yt-button-view-model button:has(svg path[d^="M10 3.158V7.51c-5.428.223"]) :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon) > * {
+    opacity: 0 !important;
+  }
+
+  ytd-watch-flexy yt-button-view-model button:has(svg path[d^="M10 3.158V7.51c-5.428.223"]) .ytSpecButtonShapeNextIcon::before,
+  ytd-watch-flexy yt-button-view-model button:has(svg path[d^="M10 3.158V7.51c-5.428.223"]) :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon)::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    display: block !important;
+    background-color: currentColor !important;
+    -webkit-mask: var(--yt-old-share-outline) no-repeat center / contain !important;
+    mask: var(--yt-old-share-outline) no-repeat center / contain !important;
+  }
+
+  ytd-subscription-notification-toggle-button-renderer-next button:has(svg path[d^="M19.395 1.196a1 1 0 00-.199 1.4"]) .ytSpecButtonShapeNextIcon,
+  ytd-subscription-notification-toggle-button-renderer-next button:has(svg path[d^="M19.395 1.196a1 1 0 00-.199 1.4"]) :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon) {
+    position: relative !important;
+  }
+
+  ytd-subscription-notification-toggle-button-renderer-next button:has(svg path[d^="M19.395 1.196a1 1 0 00-.199 1.4"]) .ytSpecButtonShapeNextIcon > *,
+  ytd-subscription-notification-toggle-button-renderer-next button:has(svg path[d^="M19.395 1.196a1 1 0 00-.199 1.4"]) :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon) > * {
+    opacity: 0 !important;
+  }
+
+  ytd-subscription-notification-toggle-button-renderer-next button:has(svg path[d^="M19.395 1.196a1 1 0 00-.199 1.4"]) .ytSpecButtonShapeNextIcon::before,
+  ytd-subscription-notification-toggle-button-renderer-next button:has(svg path[d^="M19.395 1.196a1 1 0 00-.199 1.4"]) :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon)::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    display: block !important;
+    background-color: currentColor !important;
+    -webkit-mask: var(--diogo-bell-all) no-repeat center / 24px 24px !important;
+    mask: var(--diogo-bell-all) no-repeat center / 24px 24px !important;
+  }
+
+  ytd-subscription-notification-toggle-button-renderer-next button:has(svg path[d^="M16 19a4 4 0 11-8 0H4.765"]) .ytSpecButtonShapeNextIcon,
+  ytd-subscription-notification-toggle-button-renderer-next button:has(svg path[d^="M16 19a4 4 0 11-8 0H4.765"]) :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon) {
+    position: relative !important;
+  }
+
+  ytd-subscription-notification-toggle-button-renderer-next button:has(svg path[d^="M16 19a4 4 0 11-8 0H4.765"]) .ytSpecButtonShapeNextIcon > *,
+  ytd-subscription-notification-toggle-button-renderer-next button:has(svg path[d^="M16 19a4 4 0 11-8 0H4.765"]) :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon) > * {
+    opacity: 0 !important;
+  }
+
+  ytd-subscription-notification-toggle-button-renderer-next button:has(svg path[d^="M16 19a4 4 0 11-8 0H4.765"]) .ytSpecButtonShapeNextIcon::before,
+  ytd-subscription-notification-toggle-button-renderer-next button:has(svg path[d^="M16 19a4 4 0 11-8 0H4.765"]) :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon)::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    display: block !important;
+    background-color: currentColor !important;
+    -webkit-mask: var(--diogo-bell-personalized) no-repeat center / 24px 24px !important;
+    mask: var(--diogo-bell-personalized) no-repeat center / 24px 24px !important;
+  }
+
+  ytd-subscription-notification-toggle-button-renderer-next button:has(svg path[d^="M12 1a7 7 0 00-6.213 3.774"]) .ytSpecButtonShapeNextIcon,
+  ytd-subscription-notification-toggle-button-renderer-next button:has(svg path[d^="M12 1a7 7 0 00-6.213 3.774"]) :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon) {
+    position: relative !important;
+  }
+
+  ytd-subscription-notification-toggle-button-renderer-next button:has(svg path[d^="M12 1a7 7 0 00-6.213 3.774"]) .ytSpecButtonShapeNextIcon > *,
+  ytd-subscription-notification-toggle-button-renderer-next button:has(svg path[d^="M12 1a7 7 0 00-6.213 3.774"]) :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon) > * {
+    opacity: 0 !important;
+  }
+
+  ytd-subscription-notification-toggle-button-renderer-next button:has(svg path[d^="M12 1a7 7 0 00-6.213 3.774"]) .ytSpecButtonShapeNextIcon::before,
+  ytd-subscription-notification-toggle-button-renderer-next button:has(svg path[d^="M12 1a7 7 0 00-6.213 3.774"]) :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon)::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    display: block !important;
+    background-color: currentColor !important;
+    -webkit-mask: var(--diogo-bell-none) no-repeat center / 24px 24px !important;
+    mask: var(--diogo-bell-none) no-repeat center / 24px 24px !important;
+  }
+
+  ytd-watch-metadata #actions :is(like-button-view-model, dislike-button-view-model) button[aria-pressed="true"] :is([class*="ButtonShapeNextIcon"],[class*="button-shape-next__icon"]) {
+    color: #3ea6ff !important;
+  }
+
+  html:not([dark]) ytd-watch-metadata #actions :is(like-button-view-model, dislike-button-view-model) button[aria-pressed="true"] :is([class*="ButtonShapeNextIcon"],[class*="button-shape-next__icon"]) {
+    color: #065fd4 !important;
+  }
+
+  ytd-comments-header-renderer #sort-menu {
+    text-transform: uppercase !important;
+  }
+
+  ytd-comment-replies-renderer :is(#more-replies, #less-replies, #more-replies-sub-thread, #less-replies-sub-thread),
+  ytd-comment-replies-renderer :is(#more-replies, #less-replies, #more-replies-sub-thread, #less-replies-sub-thread) * {
+    text-transform: uppercase !important;
+  }
+
+  ytd-comments-header-renderer #sort-menu yt-sort-filter-sub-menu-renderer yt-icon#label-icon {
+    --yt-oldicon-mask: var(--yt-old-comments-align-left) !important;
+    --yt-oldicon-bg: currentColor !important;
+    --yt-oldicon-hide-svg: 0 !important;
+  }
+
+  ytd-comment-engagement-bar :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon),
+  ytd-comment-engagement-bar .ytIconWrapperHost {
+    width: 18px !important;
+    height: 18px !important;
+  }
+
+  ytd-comment-view-model yt-icon-button yt-interaction#interaction {
+    display: block !important;
+    opacity: 1 !important;
+  }
+
+  ytd-shorts yt-subscribe-button-view-model button,
+  ytd-shorts reel-channel-bar-view-model yt-subscribe-button-view-model button,
+  ytd-shorts ytd-subscribe-button-renderer button,
+  ytd-browse yt-page-header-renderer yt-subscribe-button-view-model button,
+  ytd-browse yt-page-header-renderer ytd-subscribe-button-renderer button,
+  ytd-browse ytd-c4-tabbed-header-renderer ytd-subscribe-button-renderer button {
+    border-radius: 2px !important;
+    background: #393939 !important;
+    color: #fff !important;
+    text-transform: uppercase !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  ytd-shorts yt-subscribe-button-view-model button[aria-label^="Subscribe"],
+  ytd-shorts reel-channel-bar-view-model yt-subscribe-button-view-model button[aria-label^="Subscribe"],
+  ytd-shorts ytd-subscribe-button-renderer button[aria-label^="Subscribe"],
+  ytd-browse yt-page-header-renderer yt-subscribe-button-view-model button[aria-label^="Subscribe"],
+  ytd-browse yt-page-header-renderer ytd-subscribe-button-renderer button[aria-label^="Subscribe"],
+  ytd-browse ytd-c4-tabbed-header-renderer ytd-subscribe-button-renderer button[aria-label^="Subscribe"] {
+    background: #cc0000 !important;
+  }
+
+  ytd-shorts yt-subscribe-button-view-model button *,
+  ytd-shorts reel-channel-bar-view-model yt-subscribe-button-view-model button *,
+  ytd-shorts ytd-subscribe-button-renderer button *,
+  ytd-browse yt-page-header-renderer yt-subscribe-button-view-model button *,
+  ytd-browse yt-page-header-renderer ytd-subscribe-button-renderer button *,
+  ytd-browse ytd-c4-tabbed-header-renderer ytd-subscribe-button-renderer button * {
+    background: transparent !important;
+  }
+
+  ytd-shorts yt-subscribe-button-view-model yt-touch-feedback-shape,
+  ytd-shorts reel-channel-bar-view-model yt-subscribe-button-view-model yt-touch-feedback-shape,
+  ytd-shorts ytd-subscribe-button-renderer yt-touch-feedback-shape,
+  ytd-browse yt-page-header-renderer yt-subscribe-button-view-model yt-touch-feedback-shape,
+  ytd-browse yt-page-header-renderer ytd-subscribe-button-renderer yt-touch-feedback-shape,
+  ytd-browse ytd-c4-tabbed-header-renderer ytd-subscribe-button-renderer yt-touch-feedback-shape {
+    display: none !important;
+  }
+
+  html:not([dark]) ytd-shorts yt-subscribe-button-view-model button:not([aria-label^="Subscribe"]),
+  html:not([dark]) ytd-shorts reel-channel-bar-view-model yt-subscribe-button-view-model button:not([aria-label^="Subscribe"]),
+  html:not([dark]) ytd-shorts ytd-subscribe-button-renderer button:not([aria-label^="Subscribe"]),
+  html:not([dark]) ytd-browse yt-page-header-renderer yt-subscribe-button-view-model button:not([aria-label^="Subscribe"]),
+  html:not([dark]) ytd-browse yt-page-header-renderer ytd-subscribe-button-renderer button:not([aria-label^="Subscribe"]),
+  html:not([dark]) ytd-browse ytd-c4-tabbed-header-renderer ytd-subscribe-button-renderer button:not([aria-label^="Subscribe"]) {
+    background: #ececec !important;
+    color: #606060 !important;
+  }
+
+  ytd-shorts reel-action-bar-view-model button:has(svg path[d^="M1 6a4 4 0 014-4h14a4 4 0 014 4v10"]) {
+    --yt-shorts-replacement: var(--yt-old-shorts-comment);
+  }
+
+  ytd-shorts reel-action-bar-view-model button:has(svg path[d^="M10 3.158V7.51c-5.428.223"]) {
+    --yt-shorts-replacement: var(--yt-old-share-fill);
+  }
+
+  ytd-shorts reel-action-bar-view-model button:has(svg path[d^="M10.564 1.095a11 11 0 00-9.189"]) {
+    --yt-shorts-replacement: var(--yt-old-shorts-remix);
+  }
+
+  ytd-reel-player-overlay-renderer button[aria-label*="coment" i] {
+    --yt-oldicon-mask: var(--yt-old-shorts-comment);
+    --yt-oldicon-bg: currentColor;
+    --yt-oldicon-hide-svg: 0;
+  }
+
+  ytd-reel-player-overlay-renderer button[aria-label*="remix" i] {
+    --yt-oldicon-mask: var(--yt-old-shorts-remix);
+    --yt-oldicon-bg: currentColor;
+    --yt-oldicon-hide-svg: 0;
+  }
+
+  ytd-reel-player-overlay-renderer button[aria-label*="compart" i],
+  ytd-reel-player-overlay-renderer button[aria-label*="share" i] {
+    --yt-oldicon-mask: var(--yt-old-share-fill) !important;
+    --yt-oldicon-bg: currentColor !important;
+    --yt-oldicon-hide-svg: 0 !important;
+  }
+
+  ytd-reel-player-overlay-renderer button:has(:is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon) svg path[d^="M1 6a4 4 0 014-4h14a4 4 0 014 4v10"]) {
+    --yt-oldicon-mask: var(--yt-old-shorts-comment) !important;
+    --yt-oldicon-bg: currentColor !important;
+    --yt-oldicon-hide-svg: 0 !important;
+  }
+
+  ytd-browse[page-subtype="channels"] yt-page-header-renderer,
+  ytd-browse[page-subtype="channels"] #page-header,
+  ytd-browse[page-subtype="channels"] #page-header-container,
+  ytd-browse[page-subtype="channels"] ytd-tabbed-page-header,
+  ytd-browse[page-subtype="channels"] tp-yt-app-header,
+  ytd-browse[page-subtype="channels"] #tabs-container,
+  ytd-browse[page-subtype="channels"] yt-page-header-renderer::before,
+  ytd-browse[page-subtype="channels"] #page-header::before,
+  ytd-browse[page-subtype="channels"] #page-header-container::before,
+  ytd-browse[page-subtype="channels"] ytd-tabbed-page-header::before,
+  ytd-browse[page-subtype="channels"] tp-yt-app-header::before,
+  ytd-browse[page-subtype="channels"] #tabs-container::before,
+  ytd-browse[page-subtype="channels"] yt-page-header-renderer::after,
+  ytd-browse[page-subtype="channels"] #page-header::after,
+  ytd-browse[page-subtype="channels"] #page-header-container::after,
+  ytd-browse[page-subtype="channels"] ytd-tabbed-page-header::after,
+  ytd-browse[page-subtype="channels"] tp-yt-app-header::after,
+  ytd-browse[page-subtype="channels"] #tabs-container::after {
+    background-image: none !important;
+  }
+
+  ytd-browse[page-subtype="channels"] #cinematics-container,
+  ytd-browse[page-subtype="channels"] ytd-cinematic-container-renderer,
+  ytd-browse[page-subtype="channels"] yt-page-header-renderer yt-cinematic-container-view-model {
+    display: none !important;
+  }
+
+  ytd-browse:has(yt-page-header-renderer),
+  ytd-browse:has(yt-page-header-renderer) :is(ytd-two-column-browse-results-renderer, #header, #page-header, #page-header-container, ytd-tabbed-page-header, yt-page-header-renderer, yt-page-header-view-model, tp-yt-app-header-layout, tp-yt-app-header, #wrapper, #contentContainer, #background, #tabs-container, #tabs-inner-container, ytd-rich-grid-renderer, #primary) {
+    background: var(--yt-spec-base-background, #0f0f0f) !important;
+    box-shadow: none !important;
+  }
+
+  html:not([dark]) ytd-browse:has(yt-page-header-renderer) {
+    --yt-spec-base-background: #fff;
+  }
+
+  ytd-browse:has(yt-page-header-renderer) *:not(img):not(button *):not(:is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) > div),
+  ytd-browse:has(yt-page-header-renderer) *::before,
+  ytd-browse:has(yt-page-header-renderer) *::after {
+    background-image: none !important;
+  }
+
+  ytd-app:has(ytd-browse:not([hidden]) yt-page-header-renderer) :is(#cinematics, #cinematics-container, ytd-cinematic-container-renderer) {
+    display: none !important;
+  }
+
+  ytd-browse yt-subscribe-button-view-model button:not(#x),
+  ytd-browse yt-flexible-actions-view-model button[aria-label^="Subscribe"]:not(#x) {
+    background: #cc0000 !important;
+    color: #fff !important;
+    border-radius: 2px !important;
+    text-transform: uppercase !important;
+  }
+
+  ytd-browse yt-subscribe-button-view-model button:not([aria-label^="Subscribe"]):not(#x) {
+    background: #393939 !important;
+  }
+
+  ytd-browse yt-subscribe-button-view-model button:not(#x),
+  ytd-browse yt-flexible-actions-view-model button[aria-label^="Subscribe"]:not(#x) {
+    width: auto !important;
+    min-width: max-content !important;
+    max-width: none !important;
+    padding: 0 18px !important;
+    overflow: visible !important;
+  }
+
+  ytd-browse yt-subscribe-button-view-model button *,
+  ytd-browse yt-flexible-actions-view-model button[aria-label^="Subscribe"] * {
+    overflow: visible !important;
+    text-overflow: clip !important;
+  }
+
+  ytd-popup-container ytd-menu-service-item-renderer yt-icon,
+  ytd-popup-container ytd-menu-navigation-item-renderer yt-icon {
+    position: relative !important;
+  }
+
+  ytd-popup-container ytd-menu-service-item-renderer yt-icon:has(svg path[d^="M16.25 2A6.7"]) :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) > div,
+  ytd-popup-container ytd-menu-navigation-item-renderer yt-icon:has(svg path[d^="M16.25 2A6.7"]) :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) > div {
+    background-color: currentColor !important;
+    -webkit-mask: var(--diogo-popup-thanks) no-repeat center / 24px 24px !important;
+    mask: var(--diogo-popup-thanks) no-repeat center / 24px 24px !important;
+  }
+
+  ytd-popup-container ytd-menu-service-item-renderer yt-icon:has(svg path[d^="M16.25 2A6.7"]) svg,
+  ytd-popup-container ytd-menu-navigation-item-renderer yt-icon:has(svg path[d^="M16.25 2A6.7"]) svg {
+    opacity: 0 !important;
+  }
+
+  ytd-popup-container ytd-menu-service-item-renderer yt-icon:has(svg path[d^="M6 2.002a4 4 0 102.03 7.445"]) :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) > div,
+  ytd-popup-container ytd-menu-navigation-item-renderer yt-icon:has(svg path[d^="M6 2.002a4 4 0 102.03 7.445"]) :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) > div {
+    background-color: currentColor !important;
+    -webkit-mask: var(--diogo-popup-cut) no-repeat center / 24px 24px !important;
+    mask: var(--diogo-popup-cut) no-repeat center / 24px 24px !important;
+  }
+
+  ytd-popup-container ytd-menu-service-item-renderer yt-icon:has(svg path[d^="M6 2.002a4 4 0 102.03 7.445"]) svg,
+  ytd-popup-container ytd-menu-navigation-item-renderer yt-icon:has(svg path[d^="M6 2.002a4 4 0 102.03 7.445"]) svg {
+    opacity: 0 !important;
+  }
+
+  ytd-popup-container ytd-menu-service-item-renderer yt-icon:has(svg path[d^="m4 2.999-.146.073"]) :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) > div,
+  ytd-popup-container ytd-menu-navigation-item-renderer yt-icon:has(svg path[d^="m4 2.999-.146.073"]) :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) > div {
+    background-color: currentColor !important;
+    -webkit-mask: var(--diogo-popup-report) no-repeat center / 24px 24px !important;
+    mask: var(--diogo-popup-report) no-repeat center / 24px 24px !important;
+  }
+
+  ytd-popup-container ytd-menu-service-item-renderer yt-icon:has(svg path[d^="m4 2.999-.146.073"]) svg,
+  ytd-popup-container ytd-menu-navigation-item-renderer yt-icon:has(svg path[d^="m4 2.999-.146.073"]) svg {
+    opacity: 0 !important;
+  }
+
+  ytd-popup-container ytd-menu-service-item-renderer yt-icon:has(svg path[d^="M12 1C5.925 1 1 5.925 1 12"]) :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) > div,
+  ytd-popup-container ytd-menu-navigation-item-renderer yt-icon:has(svg path[d^="M12 1C5.925 1 1 5.925 1 12"]) :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) > div {
+    background-color: currentColor !important;
+    -webkit-mask: var(--diogo-popup-hide) no-repeat center / 24px 24px !important;
+    mask: var(--diogo-popup-hide) no-repeat center / 24px 24px !important;
+  }
+
+  ytd-popup-container ytd-menu-service-item-renderer yt-icon:has(svg path[d^="M12 1C5.925 1 1 5.925 1 12"]) svg,
+  ytd-popup-container ytd-menu-navigation-item-renderer yt-icon:has(svg path[d^="M12 1C5.925 1 1 5.925 1 12"]) svg {
+    opacity: 0 !important;
+  }
+
+  yt-sheet-view-model yt-list-item-view-model:has(svg path[d^="M19 2H5a2 2 0 00-2 2v16.887"]) :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) > div {
+    background-color: currentColor !important;
+    -webkit-mask: var(--diogo-popup-save-playlist) no-repeat center / 24px 24px !important;
+    mask: var(--diogo-popup-save-playlist) no-repeat center / 24px 24px !important;
+  }
+
+  yt-sheet-view-model yt-list-item-view-model:has(svg path[d^="M19 2H5a2 2 0 00-2 2v16.887"]) :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) svg {
+    opacity: 0 !important;
+  }
+
+  yt-sheet-view-model yt-download-list-item-view-model :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) > div,
+  yt-sheet-view-model yt-list-item-view-model:has(svg path[d^="M12 2a1 1 0 00-1 1v11.586l-4.293-4.293"]) :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) > div {
+    background-color: currentColor !important;
+    -webkit-mask: var(--diogo-popup-download) no-repeat center / 24px 24px !important;
+    mask: var(--diogo-popup-download) no-repeat center / 24px 24px !important;
+  }
+
+  yt-sheet-view-model yt-download-list-item-view-model :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) svg,
+  yt-sheet-view-model yt-list-item-view-model:has(svg path[d^="M12 2a1 1 0 00-1 1v11.586l-4.293-4.293"]) :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) svg {
+    opacity: 0 !important;
+  }
+
+  yt-sheet-view-model yt-list-item-view-model:has(svg path[d^="M10 3.158V7.51c-5.428.223"]) :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) > div {
+    background-color: currentColor !important;
+    -webkit-mask: var(--diogo-popup-share) no-repeat center / 24px 24px !important;
+    mask: var(--diogo-popup-share) no-repeat center / 24px 24px !important;
+  }
+
+  yt-sheet-view-model yt-list-item-view-model:has(svg path[d^="M10 3.158V7.51c-5.428.223"]) :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) svg {
+    opacity: 0 !important;
+  }
+
+  yt-sheet-view-model yt-list-item-view-model:has(svg path[d^="M12 1C5.925 1 1 5.925 1 12s4.925 11 11 11"][d*="8.246 12.605"]) :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) > div {
+    background-color: currentColor !important;
+    -webkit-mask: var(--diogo-popup-hide) no-repeat center / 24px 24px !important;
+    mask: var(--diogo-popup-hide) no-repeat center / 24px 24px !important;
+  }
+
+  yt-sheet-view-model yt-list-item-view-model:has(svg path[d^="M12 1C5.925 1 1 5.925 1 12s4.925 11 11 11"][d*="8.246 12.605"]) :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) svg {
+    opacity: 0 !important;
+  }
+
+  yt-sheet-view-model yt-list-item-view-model:has(svg path[d^="m4 2.999-.146.073"]) :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) > div {
+    background-color: currentColor !important;
+    -webkit-mask: var(--diogo-popup-report) no-repeat center / 24px 24px !important;
+    mask: var(--diogo-popup-report) no-repeat center / 24px 24px !important;
+  }
+
+  yt-sheet-view-model yt-list-item-view-model:has(svg path[d^="m4 2.999-.146.073"]) :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) svg {
+    opacity: 0 !important;
+  }
+
+  ytd-popup-container ytd-menu-service-item-download-renderer :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) > div {
+    background-color: currentColor !important;
+    -webkit-mask: var(--diogo-popup-download) no-repeat center / 24px 24px !important;
+    mask: var(--diogo-popup-download) no-repeat center / 24px 24px !important;
+  }
+
+  ytd-popup-container ytd-menu-service-item-download-renderer :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) svg {
+    opacity: 0 !important;
+  }
+
+  ytd-popup-container yt-list-item-view-model:has(svg path[d^="M12 1C5.925 1 1 5.925 1 12s4.925 11 11 11"][d*="8.246 12.605"]) :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) > div {
+    background-color: currentColor !important;
+    -webkit-mask: var(--diogo-popup-hide) no-repeat center / 24px 24px !important;
+    mask: var(--diogo-popup-hide) no-repeat center / 24px 24px !important;
+  }
+
+  ytd-popup-container yt-list-item-view-model:has(svg path[d^="M12 1C5.925 1 1 5.925 1 12s4.925 11 11 11"][d*="8.246 12.605"]) :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) svg {
+    opacity: 0 !important;
+  }
+
+  ytd-popup-container ytd-menu-service-item-renderer yt-icon:has(svg path[d^="m4 2.999-.146.073"]) :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) > div {
+    background-color: currentColor !important;
+    -webkit-mask: var(--diogo-popup-report) no-repeat center / 24px 24px !important;
+    mask: var(--diogo-popup-report) no-repeat center / 24px 24px !important;
+  }
+
+  ytd-popup-container ytd-menu-service-item-renderer yt-icon:has(svg path[d^="m4 2.999-.146.073"]) svg {
+    opacity: 0 !important;
+  }
+
+  ytd-menu-popup-renderer ytd-menu-service-item-renderer yt-icon:has(svg path[d^="M19.395 1.196a1 1 0 00-.199 1.4"]) :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) > div {
+    background-color: currentColor !important;
+    -webkit-mask: var(--diogo-bell-all) no-repeat center / 24px !important;
+  }
+
+  ytd-menu-popup-renderer ytd-menu-service-item-renderer yt-icon:has(svg path[d^="M19.395 1.196a1 1 0 00-.199 1.4"]) svg {
+    opacity: 0 !important;
+  }
+
+  ytd-menu-popup-renderer ytd-menu-service-item-renderer yt-icon:has(svg path[d^="M16 19a4 4 0 11-8 0H4.765"]) :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) > div {
+    background-color: currentColor !important;
+    -webkit-mask: var(--diogo-bell-personalized) no-repeat center / 24px 24px !important;
+    mask: var(--diogo-bell-personalized) no-repeat center / 24px 24px !important;
+  }
+
+  ytd-menu-popup-renderer ytd-menu-service-item-renderer yt-icon:has(svg path[d^="M16 19a4 4 0 11-8 0H4.765"]) svg {
+    opacity: 0 !important;
+  }
+
+  ytd-menu-popup-renderer ytd-menu-service-item-renderer yt-icon:has(svg path[d^="M12 1a7 7 0 00-6.213 3.774"]) :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) > div {
+    background-color: currentColor !important;
+    -webkit-mask: var(--diogo-bell-none) no-repeat center / 24px 24px !important;
+    mask: var(--diogo-bell-none) no-repeat center / 24px 24px !important;
+  }
+
+  ytd-menu-popup-renderer ytd-menu-service-item-renderer yt-icon:has(svg path[d^="M12 1a7 7 0 00-6.213 3.774"]) svg {
+    opacity: 0 !important;
+  }
+
+  ytd-menu-popup-renderer ytd-menu-service-item-renderer yt-icon:has(svg path[d^="M12 2a5 5 0 100 10 5 5 0 000-10"]) :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) > div {
+    background-color: currentColor !important;
+    -webkit-mask: var(--diogo-bell-unsub) no-repeat center / 24px 24px !important;
+    mask: var(--diogo-bell-unsub) no-repeat center / 24px 24px !important;
+  }
+
+  ytd-menu-popup-renderer ytd-menu-service-item-renderer yt-icon:has(svg path[d^="M12 2a5 5 0 100 10 5 5 0 000-10"]) svg {
+    opacity: 0 !important;
+  }
+
+  ytd-multi-page-menu-renderer ytd-notification-renderer ytd-menu-renderer yt-icon-button#button,
+  ytd-popup-container ytd-notification-renderer ytd-menu-renderer yt-icon-button#button {
+    width: 24px !important;
+    height: 24px !important;
+    display: block !important;
+  }
+
+  ytd-multi-page-menu-renderer ytd-notification-renderer ytd-menu-renderer yt-icon-button#button :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) > div,
+  ytd-popup-container ytd-notification-renderer ytd-menu-renderer yt-icon-button#button :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) > div,
+  ytd-notification-renderer ytd-menu-renderer button[aria-label*="acciones" i] :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) > div,
+  ytd-notification-renderer ytd-menu-renderer button[aria-label*="action" i] :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) > div {
+    background-color: currentColor !important;
+    -webkit-mask: var(--diogo_yt_dots_v) no-repeat center / 24px !important;
+  }
+
+  ytd-multi-page-menu-renderer ytd-notification-renderer ytd-menu-renderer yt-icon-button#button :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) svg,
+  ytd-popup-container ytd-notification-renderer ytd-menu-renderer yt-icon-button#button :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) svg,
+  ytd-notification-renderer ytd-menu-renderer button[aria-label*="acciones" i] :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) svg,
+  ytd-notification-renderer ytd-menu-renderer button[aria-label*="action" i] :is(.yt-icon-shape, .ytIconShapeHost, .ytSpecIconShape) svg {
+    opacity: 0 !important;
+  }
+
+/*[[fullTitle]]*/
+/*[[blueCheck]]*/
+/*[[watched]]*/
+/*[[hideShorts]]*/
+/*[[hideComments]]*/
+/*[[hideRelated]]*/
+/*[[hideChat]]*/
+/*[[hideEnd]]*/
+/*[[hideAnno]]*/
+/*[[hidePosts]]*/
+/*[[hideDonate]]*/
+/*[[hideShare]]*/
+/*[[hideSave]]*/
+/*[[hideClip]]*/
+/*[[hideThanks]]*/
+/*[[descChapters]]*/
+/*[[descChannel]]*/
+/*[[descTranscript]]*/
+/*[[descDetails]]*/
+
+  ytd-watch-metadata #description-inline-expander:not([is-expanded]) :is(#snippet, #snippet-text, #attributed-snippet-text, #plain-snippet-text) br:last-child {
+    display: none !important;
+  }
+
+  ytd-watch-metadata #description-inline-expander:not([is-expanded]) :is(#snippet, #snippet-text) {
+    min-height: 0 !important;
+    height: auto !important;
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  ytd-watch-metadata #description-inline-expander:not([is-expanded]) {
+    min-height: 0 !important;
+  }
+
+  ytd-watch-metadata #description-inline-expander #expand {
+    margin-top: 4px !important;
+    line-height: 20px !important;
+    height: auto !important;
+  }
+
+  ytd-watch-metadata #description-inline-expander #collapse,
+  ytd-watch-metadata #description-inline-expander #collapse * {
+    text-transform: uppercase !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+  }
+
+  :is(ytd-backstage-image-renderer, ytd-post-multi-image-renderer, yt-post-multi-image-view-model, ytd-backstage-post-renderer #content-attachment, ytd-post-renderer #content-attachment),
+  :is(ytd-backstage-image-renderer, ytd-post-multi-image-renderer, yt-post-multi-image-view-model, ytd-backstage-post-renderer #content-attachment, ytd-post-renderer #content-attachment) yt-img-shadow,
+  :is(ytd-backstage-image-renderer, ytd-post-multi-image-renderer, yt-post-multi-image-view-model, ytd-backstage-post-renderer #content-attachment, ytd-post-renderer #content-attachment) img {
+    border-radius: 0 !important;
+  }
+
+  :is(ytd-backstage-post-renderer, ytd-post-renderer) #like-button button [class*="ButtonShapeNextIcon"],
+  :is(ytd-backstage-post-renderer, ytd-post-renderer) #like-button button [class*="button-shape-next__icon"],
+  :is(ytd-backstage-post-renderer, ytd-post-renderer) #like-button button yt-icon {
+    position: relative !important;
+    width: 20px !important;
+    height: 20px !important;
+  }
+
+  :is(ytd-backstage-post-renderer, ytd-post-renderer) #like-button button [class*="ButtonShapeNextIcon"] > *,
+  :is(ytd-backstage-post-renderer, ytd-post-renderer) #like-button button [class*="button-shape-next__icon"] > *,
+  :is(ytd-backstage-post-renderer, ytd-post-renderer) #like-button button yt-icon > * {
+    opacity: 0 !important;
+  }
+
+  :is(ytd-backstage-post-renderer, ytd-post-renderer) #like-button button [class*="ButtonShapeNextIcon"]::before,
+  :is(ytd-backstage-post-renderer, ytd-post-renderer) #like-button button [class*="button-shape-next__icon"]::before,
+  :is(ytd-backstage-post-renderer, ytd-post-renderer) #like-button button yt-icon::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    background-color: currentColor !important;
+    -webkit-mask: url("https://fonts.gstatic.com/s/i/short-term/release/youtube_outline/svg/thumb_up_24px.svg") center / contain no-repeat !important;
+    mask: url("https://fonts.gstatic.com/s/i/short-term/release/youtube_outline/svg/thumb_up_24px.svg") center / contain no-repeat !important;
+  }
+
+  :is(ytd-backstage-post-renderer, ytd-post-renderer) #dislike-button button [class*="ButtonShapeNextIcon"],
+  :is(ytd-backstage-post-renderer, ytd-post-renderer) #dislike-button button [class*="button-shape-next__icon"],
+  :is(ytd-backstage-post-renderer, ytd-post-renderer) #dislike-button button yt-icon {
+    position: relative !important;
+    width: 20px !important;
+    height: 20px !important;
+  }
+
+  :is(ytd-backstage-post-renderer, ytd-post-renderer) #dislike-button button [class*="ButtonShapeNextIcon"] > *,
+  :is(ytd-backstage-post-renderer, ytd-post-renderer) #dislike-button button [class*="button-shape-next__icon"] > *,
+  :is(ytd-backstage-post-renderer, ytd-post-renderer) #dislike-button button yt-icon > * {
+    opacity: 0 !important;
+  }
+
+  :is(ytd-backstage-post-renderer, ytd-post-renderer) #dislike-button button [class*="ButtonShapeNextIcon"]::before,
+  :is(ytd-backstage-post-renderer, ytd-post-renderer) #dislike-button button [class*="button-shape-next__icon"]::before,
+  :is(ytd-backstage-post-renderer, ytd-post-renderer) #dislike-button button yt-icon::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    background-color: currentColor !important;
+    -webkit-mask: url("https://fonts.gstatic.com/s/i/short-term/release/youtube_outline/svg/thumb_down_24px.svg") center / contain no-repeat !important;
+    mask: url("https://fonts.gstatic.com/s/i/short-term/release/youtube_outline/svg/thumb_down_24px.svg") center / contain no-repeat !important;
+  }
+
+  :is(ytd-backstage-post-renderer, ytd-post-renderer) #like-button button[aria-pressed="true"] [class*="ButtonShapeNextIcon"],
+  :is(ytd-backstage-post-renderer, ytd-post-renderer) #like-button button[aria-pressed="true"] [class*="button-shape-next__icon"],
+  :is(ytd-backstage-post-renderer, ytd-post-renderer) #like-button button[aria-pressed="true"] yt-icon {
+    position: relative !important;
+    width: 20px !important;
+    height: 20px !important;
+  }
+
+  :is(ytd-backstage-post-renderer, ytd-post-renderer) #like-button button[aria-pressed="true"] [class*="ButtonShapeNextIcon"] > *,
+  :is(ytd-backstage-post-renderer, ytd-post-renderer) #like-button button[aria-pressed="true"] [class*="button-shape-next__icon"] > *,
+  :is(ytd-backstage-post-renderer, ytd-post-renderer) #like-button button[aria-pressed="true"] yt-icon > * {
+    opacity: 0 !important;
+  }
+
+  :is(ytd-backstage-post-renderer, ytd-post-renderer) #like-button button[aria-pressed="true"] [class*="ButtonShapeNextIcon"]::before,
+  :is(ytd-backstage-post-renderer, ytd-post-renderer) #like-button button[aria-pressed="true"] [class*="button-shape-next__icon"]::before,
+  :is(ytd-backstage-post-renderer, ytd-post-renderer) #like-button button[aria-pressed="true"] yt-icon::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    background-color: currentColor !important;
+    -webkit-mask: url("https://fonts.gstatic.com/s/i/short-term/release/youtube_fill/svg/thumb_up_24px.svg") center / contain no-repeat !important;
+    mask: url("https://fonts.gstatic.com/s/i/short-term/release/youtube_fill/svg/thumb_up_24px.svg") center / contain no-repeat !important;
+  }
+
+  :is(ytd-backstage-post-renderer, ytd-post-renderer) #dislike-button button[aria-pressed="true"] [class*="ButtonShapeNextIcon"],
+  :is(ytd-backstage-post-renderer, ytd-post-renderer) #dislike-button button[aria-pressed="true"] [class*="button-shape-next__icon"],
+  :is(ytd-backstage-post-renderer, ytd-post-renderer) #dislike-button button[aria-pressed="true"] yt-icon {
+    position: relative !important;
+    width: 20px !important;
+    height: 20px !important;
+  }
+
+  :is(ytd-backstage-post-renderer, ytd-post-renderer) #dislike-button button[aria-pressed="true"] [class*="ButtonShapeNextIcon"] > *,
+  :is(ytd-backstage-post-renderer, ytd-post-renderer) #dislike-button button[aria-pressed="true"] [class*="button-shape-next__icon"] > *,
+  :is(ytd-backstage-post-renderer, ytd-post-renderer) #dislike-button button[aria-pressed="true"] yt-icon > * {
+    opacity: 0 !important;
+  }
+
+  :is(ytd-backstage-post-renderer, ytd-post-renderer) #dislike-button button[aria-pressed="true"] [class*="ButtonShapeNextIcon"]::before,
+  :is(ytd-backstage-post-renderer, ytd-post-renderer) #dislike-button button[aria-pressed="true"] [class*="button-shape-next__icon"]::before,
+  :is(ytd-backstage-post-renderer, ytd-post-renderer) #dislike-button button[aria-pressed="true"] yt-icon::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    background-color: currentColor !important;
+    -webkit-mask: url("https://fonts.gstatic.com/s/i/short-term/release/youtube_fill/svg/thumb_down_24px.svg") center / contain no-repeat !important;
+    mask: url("https://fonts.gstatic.com/s/i/short-term/release/youtube_fill/svg/thumb_down_24px.svg") center / contain no-repeat !important;
+  }
+
+  :is(ytd-backstage-post-renderer, ytd-post-renderer) button[aria-label^="Share"] [class*="ButtonShapeNextIcon"],
+  :is(ytd-backstage-post-renderer, ytd-post-renderer) button[aria-label^="Share"] [class*="button-shape-next__icon"],
+  :is(ytd-backstage-post-renderer, ytd-post-renderer) button[aria-label^="Share"] yt-icon {
+    position: relative !important;
+    width: 20px !important;
+    height: 20px !important;
+  }
+
+  :is(ytd-backstage-post-renderer, ytd-post-renderer) button[aria-label^="Share"] [class*="ButtonShapeNextIcon"] > *,
+  :is(ytd-backstage-post-renderer, ytd-post-renderer) button[aria-label^="Share"] [class*="button-shape-next__icon"] > *,
+  :is(ytd-backstage-post-renderer, ytd-post-renderer) button[aria-label^="Share"] yt-icon > * {
+    opacity: 0 !important;
+  }
+
+  :is(ytd-backstage-post-renderer, ytd-post-renderer) button[aria-label^="Share"] [class*="ButtonShapeNextIcon"]::before,
+  :is(ytd-backstage-post-renderer, ytd-post-renderer) button[aria-label^="Share"] [class*="button-shape-next__icon"]::before,
+  :is(ytd-backstage-post-renderer, ytd-post-renderer) button[aria-label^="Share"] yt-icon::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    background-color: currentColor !important;
+    -webkit-mask: url("https://fonts.gstatic.com/s/i/short-term/release/youtube_outline/svg/share_24px.svg") center / contain no-repeat !important;
+    mask: url("https://fonts.gstatic.com/s/i/short-term/release/youtube_outline/svg/share_24px.svg") center / contain no-repeat !important;
+  }
+
+  :is(ytd-backstage-post-renderer, ytd-post-renderer) button[aria-label*="omment"] [class*="ButtonShapeNextIcon"],
+  :is(ytd-backstage-post-renderer, ytd-post-renderer) button[aria-label*="omment"] [class*="button-shape-next__icon"],
+  :is(ytd-backstage-post-renderer, ytd-post-renderer) button[aria-label*="omment"] yt-icon {
+    position: relative !important;
+    width: 20px !important;
+    height: 20px !important;
+  }
+
+  :is(ytd-backstage-post-renderer, ytd-post-renderer) button[aria-label*="omment"] [class*="ButtonShapeNextIcon"] > *,
+  :is(ytd-backstage-post-renderer, ytd-post-renderer) button[aria-label*="omment"] [class*="button-shape-next__icon"] > *,
+  :is(ytd-backstage-post-renderer, ytd-post-renderer) button[aria-label*="omment"] yt-icon > * {
+    opacity: 0 !important;
+  }
+
+  :is(ytd-backstage-post-renderer, ytd-post-renderer) button[aria-label*="omment"] [class*="ButtonShapeNextIcon"]::before,
+  :is(ytd-backstage-post-renderer, ytd-post-renderer) button[aria-label*="omment"] [class*="button-shape-next__icon"]::before,
+  :is(ytd-backstage-post-renderer, ytd-post-renderer) button[aria-label*="omment"] yt-icon::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    background-color: currentColor !important;
+    -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M20 2H4a2 2 0 00-2 2v18l4-4h14a2 2 0 002-2V4a2 2 0 00-2-2zm0 14H5.2L4 17.2V4h16z'/></svg>") center / contain no-repeat !important;
+    mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M20 2H4a2 2 0 00-2 2v18l4-4h14a2 2 0 002-2V4a2 2 0 00-2-2zm0 14H5.2L4 17.2V4h16z'/></svg>") center / contain no-repeat !important;
+  }
+
+  :is(ytd-backstage-post-renderer, ytd-post-renderer) #action-menu button [class*="ButtonShapeNextIcon"],
+  :is(ytd-backstage-post-renderer, ytd-post-renderer) #action-menu button [class*="button-shape-next__icon"],
+  :is(ytd-backstage-post-renderer, ytd-post-renderer) #action-menu button yt-icon {
+    position: relative !important;
+    width: 20px !important;
+    height: 20px !important;
+  }
+
+  :is(ytd-backstage-post-renderer, ytd-post-renderer) #action-menu button [class*="ButtonShapeNextIcon"] > *,
+  :is(ytd-backstage-post-renderer, ytd-post-renderer) #action-menu button [class*="button-shape-next__icon"] > *,
+  :is(ytd-backstage-post-renderer, ytd-post-renderer) #action-menu button yt-icon > * {
+    opacity: 0 !important;
+  }
+
+  :is(ytd-backstage-post-renderer, ytd-post-renderer) #action-menu button [class*="ButtonShapeNextIcon"]::before,
+  :is(ytd-backstage-post-renderer, ytd-post-renderer) #action-menu button [class*="button-shape-next__icon"]::before,
+  :is(ytd-backstage-post-renderer, ytd-post-renderer) #action-menu button yt-icon::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    background-color: currentColor !important;
+    -webkit-mask: var(--diogo_yt_dots_v) center / contain no-repeat !important;
+    mask: var(--diogo_yt_dots_v) center / contain no-repeat !important;
+  }
