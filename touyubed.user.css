@@ -1,8 +1,9 @@
 /* ==UserStyle==
-@name         Touyube
+@name         Touyubed
 @namespace    local
-@version      1.0.0
+@version      1.0.1
 @description  a youtube userstyle bringing the 2021-22 design back
+@author       normoxd
 @preprocessor   uso
 @var range perRow "Videos per row" [4, 1, 8, 1]
 @var range cornerRadius "Corner radius" [0, 0, 40, 1, 'px']
@@ -2682,5 +2683,128 @@ EOT;
     background-color: currentColor !important;
     -webkit-mask: var(--diogo_yt_dots_v) center / contain no-repeat !important;
     mask: var(--diogo_yt_dots_v) center / contain no-repeat !important;
+  }
+
+  /* watch page side padding, scales with window width */
+  html body ytd-app ytd-watch-flexy:not([theater]):not([fullscreen]) #columns {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 1754px !important;
+    margin: 0 auto !important;
+    padding: 0 max(24px, 2.5vw) !important;
+    justify-content: center !important;
+  }
+
+  html body ytd-app ytd-watch-flexy:not([theater]):not([fullscreen]) #primary {
+    min-width: 0 !important;
+    margin-left: 0 !important;
+    padding-right: 24px !important;
+  }
+
+  html body ytd-app ytd-watch-flexy:not([theater]):not([fullscreen]) #secondary {
+    padding-right: 0 !important;
+  }
+
+  /* bigger video, narrow sidebar */
+  html body ytd-app ytd-watch-flexy:not([theater]):not([fullscreen]) #primary {
+    flex: 1 1 0 !important;
+    max-width: 1304px !important; /* 1280 video + 24 gap */
+  }
+
+  html body ytd-app ytd-watch-flexy:not([theater]):not([fullscreen]) #secondary {
+    flex: 0 0 402px !important;
+    width: 402px !important;
+    min-width: 0 !important;
+    max-width: 402px !important;
+  }
+
+  /* old 168x94 sidebar thumbnails */
+  html body ytd-app ytd-watch-flexy:not([theater]):not([fullscreen]) #secondary :is(.ytLockupViewModelContentImage, .yt-lockup-view-model__content-image, .yt-lockup-view-model-wiz__content-image, ytd-compact-video-renderer ytd-thumbnail) {
+    flex: 0 0 168px !important;
+    width: 168px !important;
+    min-width: 168px !important;
+    max-width: 168px !important;
+    margin-right: 8px !important;
+    padding-right: 0 !important;
+  }
+
+  /* smaller sidebar titles */
+  html body ytd-app ytd-watch-flexy:not([theater]):not([fullscreen]) #secondary :is(.ytLockupMetadataViewModelTitle, .yt-lockup-metadata-view-model__title, .yt-lockup-metadata-view-model-wiz__title, #video-title) {
+    font-size: 14px !important;
+    line-height: 20px !important;
+    font-weight: 500 !important;
+  }
+
+  html body ytd-app ytd-watch-flexy:not([theater]):not([fullscreen]) #secondary :is(.ytContentMetadataViewModelMetadataText, .yt-content-metadata-view-model__metadata-text, .yt-content-metadata-view-model-wiz__metadata-text, #metadata-line span, ytd-channel-name yt-formatted-string) {
+    font-size: 12px !important;
+    line-height: 18px !important;
+  }
+
+  /* two-line titles, compact sidebar */
+  html body ytd-app ytd-watch-flexy:not([theater]):not([fullscreen]) #secondary :is(.ytLockupMetadataViewModelTitle, .yt-lockup-metadata-view-model__title, .yt-lockup-metadata-view-model-wiz__title, #video-title) {
+    display: -webkit-box !important;
+    -webkit-box-orient: vertical !important;
+    -webkit-line-clamp: 2 !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: normal !important;
+    max-height: 36px !important;
+    line-height: 18px !important;
+    margin-bottom: 2px !important;
+  }
+
+  html body ytd-app ytd-watch-flexy:not([theater]):not([fullscreen]) #secondary :is(.ytContentMetadataViewModelMetadataRow, .yt-content-metadata-view-model__metadata-row, .yt-content-metadata-view-model-wiz__metadata-row, .ytContentMetadataViewModelMetadataText, .yt-content-metadata-view-model__metadata-text, #metadata-line span) {
+    line-height: 16px !important;
+    margin-top: 0 !important;
+  }
+
+  html body ytd-app ytd-watch-flexy:not([theater]):not([fullscreen]) #secondary #related :is(yt-lockup-view-model, ytd-compact-video-renderer) {
+    margin: 0 0 8px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  html body ytd-app ytd-watch-flexy:not([theater]):not([fullscreen]) #secondary #related :is(.ytLockupViewModelHost, .yt-lockup-view-model, .yt-lockup-view-model-wiz) {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  /* narrower sidebar on small windows, so the video gets the space */
+  html body ytd-app ytd-watch-flexy:not([theater]):not([fullscreen]) #secondary {
+    flex: 0 0 clamp(320px, 29vw, 402px) !important;
+    width: clamp(320px, 29vw, 402px) !important;
+    max-width: clamp(320px, 29vw, 402px) !important;
+  }
+
+  html body ytd-app ytd-watch-flexy:not([theater]):not([fullscreen]) #secondary :is(.ytLockupViewModelContentImage, .yt-lockup-view-model__content-image, .yt-lockup-view-model-wiz__content-image, ytd-compact-video-renderer ytd-thumbnail) {
+    flex: 0 0 clamp(140px, 13vw, 168px) !important;
+    width: clamp(140px, 13vw, 168px) !important;
+    min-width: 0 !important;
+  }
+
+  /* wider padding, slim sidebar, short title lines */
+  html body ytd-app ytd-watch-flexy:not([theater]):not([fullscreen]) #columns {
+    padding: 0 max(40px, 3.5vw) !important;
+  }
+
+  html body ytd-app ytd-watch-flexy:not([theater]):not([fullscreen]) #secondary {
+    flex: 0 0 300px !important;
+    width: 300px !important;
+    max-width: 300px !important;
+  }
+
+  html body ytd-app ytd-watch-flexy:not([theater]):not([fullscreen]) #secondary :is(.ytLockupViewModelContentImage, .yt-lockup-view-model__content-image, .yt-lockup-view-model-wiz__content-image, ytd-compact-video-renderer ytd-thumbnail) {
+    flex: 0 0 150px !important;
+    width: 150px !important;
+  }
+
+  html body ytd-app ytd-watch-flexy:not([theater]):not([fullscreen]) #secondary :is(.ytLockupMetadataViewModelTitle, .yt-lockup-metadata-view-model__title, .yt-lockup-metadata-view-model-wiz__title, #video-title) {
+    max-width: 130px !important;
+  }
+
+  /* round topic chips (homepage and watch sidebar) */
+  html body ytd-app :is(yt-chip-cloud-chip-renderer, chip-view-model),
+  html body ytd-app :is(yt-chip-cloud-chip-renderer, chip-view-model) * {
+    border-radius: 999px !important;
   }
 }
